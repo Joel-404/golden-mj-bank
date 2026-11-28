@@ -1,0 +1,239 @@
+
+:host{
+  --negro:            #050403;
+  --negro-profundo:   #000000;
+  --dorado-claro:     #f4d98b;
+  --dorado:           #d4af37;
+  --dorado-oscuro:    #8a6a1f;
+  --dorado-brillo:    #fff6da;
+  --texto:            #f2ead8;
+  --texto-secundario: rgba(242, 234, 216, 0.45);
+ 
+  display:block;
+  width:100%;
+  height:100%;
+}
+ 
+*{ box-sizing:border-box; }
+ 
+:host, .stage{
+  margin:0;
+  padding:0;
+}
+ 
+/* ===================== FONDO ===================== */
+.stage{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  background:
+    radial-gradient(ellipse 900px 700px at 50% 38%, rgba(255,236,180,0.10) 0%, rgba(255,236,180,0.035) 32%, transparent 65%),
+    radial-gradient(ellipse 1400px 1000px at 50% 50%, #14100a 0%, var(--negro) 55%, var(--negro-profundo) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  font-family:'Georgia','Iowan Old Style', serif;
+}
+ 
+.waves-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+ 
+.wave-path{
+  fill:none;
+  stroke-linecap:round;
+}
+ 
+/* leve deriva de las ondas, muy sutil */
+.waves-group{
+  animation:driftWaves 34s ease-in-out infinite alternate;
+  transform-origin:50% 50%;
+}
+@keyframes driftWaves{
+  0%   { transform:translate(0,0) scale(1); }
+  100% { transform:translate(-1.2%, 0.8%) scale(1.015); }
+}
+ 
+/* ===================== TARJETA (sin marco) ===================== */
+.login-wrapper{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+  max-width:380px;
+  padding:2rem;
+  text-align:center;
+}
+ 
+.brand-title{
+  color:var(--dorado-claro);
+  font-size:2.3rem;
+  font-weight:400;
+  letter-spacing:7px;
+  text-transform:uppercase;
+  margin:0 0 0.35rem;
+  text-shadow:
+    0 0 18px rgba(244, 217, 139, 0.55),
+    0 0 46px rgba(212, 175, 55, 0.25);
+}
+ 
+.subtitle{
+  color:var(--texto-secundario);
+  font-family:'Helvetica Neue', Arial, sans-serif;
+  font-size:0.68rem;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin:0 0 3.2rem;
+}
+ 
+/* ---- input usuario: solo línea inferior ---- */
+.input-group{
+  width:100%;
+  margin-bottom:3rem;
+}
+ 
+.input-group input{
+  width:100%;
+  padding:0.55rem 0.2rem;
+  border:none;
+  border-bottom:1px solid rgba(244, 217, 139, 0.18);
+  background:transparent;
+  color:var(--texto);
+  font-family:'Helvetica Neue', Arial, sans-serif;
+  font-size:1rem;
+  text-align:center;
+  letter-spacing:2px;
+  transition:border-color .4s ease, box-shadow .4s ease;
+}
+ 
+.input-group input::placeholder{
+  color:rgba(242, 234, 216, 0.22);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:0.72rem;
+}
+ 
+.input-group input:focus{
+  outline:none;
+  border-bottom-color:var(--dorado);
+  box-shadow:0 8px 16px -12px rgba(212, 175, 55, 0.7);
+}
+ 
+/* ---- PIN: puntos que se llenan de oro ---- */
+.pin-group{
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  margin-bottom:3.6rem;
+  cursor:text;
+}
+ 
+.pin-dot{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:1.5px solid rgba(244, 217, 139, 0.3);
+  background:transparent;
+  position:relative;
+  transition:border-color .35s ease, box-shadow .5s ease;
+}
+ 
+.pin-dot::after{
+  content:"";
+  position:absolute;
+  inset:3px;
+  border-radius:50%;
+  background:var(--dorado);
+  opacity:0;
+  transform:scale(0.3);
+  transition:opacity .35s ease, transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+ 
+.pin-dot.filled{
+  border-color:rgba(244, 217, 139, 0.85);
+  box-shadow:
+    0 0 10px rgba(212, 175, 55, 0.75),
+    0 0 22px rgba(212, 175, 55, 0.35);
+}
+ 
+.pin-dot.filled::after{
+  opacity:1;
+  transform:scale(1);
+}
+ 
+/* input real que maneja el pin, oculto pero accesible */
+.pin-real-input{
+  position:absolute;
+  opacity:0;
+  width:1px;
+  height:1px;
+  pointer-events:none;
+}
+ 
+/* ---- botón ---- */
+.btn-golden{
+  width:100%;
+  padding:0.95rem;
+  background:linear-gradient(135deg, var(--dorado-claro) 0%, var(--dorado) 55%, var(--dorado-oscuro) 100%);
+  color:#0a0602;
+  font-family:'Helvetica Neue', Arial, sans-serif;
+  font-weight:600;
+  font-size:0.82rem;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  box-shadow:0 6px 22px rgba(212, 175, 55, 0.22);
+  transition:transform .35s ease, box-shadow .35s ease, filter .35s ease;
+}
+ 
+.btn-golden:hover:not(:disabled){
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(212, 175, 55, 0.4);
+  filter:brightness(1.05);
+}
+ 
+.btn-golden:disabled{
+  background:transparent;
+  border:1px solid rgba(244, 217, 139, 0.12);
+  color:rgba(242, 234, 216, 0.2);
+  box-shadow:none;
+  cursor:not-allowed;
+}
+ 
+@media (prefers-reduced-motion: reduce){
+  .waves-group{ animation:none; }
+  .btn-golden, .pin-dot, .pin-dot::after{ transition:none; }
+}
+
+/* ===================== BOTÓN DE PRUEBA (temporal) ===================== */
+/* Quita este bloque completo cuando ya no lo necesites para desarrollo */
+.test-mobile-btn{
+  position:absolute;
+  z-index:3;
+  bottom:1.2rem;
+  right:1.2rem;
+  padding:0.5rem 0.9rem;
+  border:1px dashed rgba(244, 217, 139, 0.3);
+  border-radius:8px;
+  background:rgba(0, 0, 0, 0.35);
+  color:var(--texto-secundario);
+  font-family:'Helvetica Neue', Arial, sans-serif;
+  font-size:0.68rem;
+  letter-spacing:0.5px;
+  cursor:pointer;
+  transition:color .25s ease, border-color .25s ease;
+}
+
+.test-mobile-btn:hover{
+  color:var(--dorado-claro);
+  border-color:rgba(244, 217, 139, 0.6);
+}

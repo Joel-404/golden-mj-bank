@@ -1,0 +1,24 @@
+:root {
+  /* Fondo y Textos */
+  --color-fondo: #0a0a0a; /* Negro muy profundo, casi puro */
+  --color-texto: #ffffff; /* Blanco puro para contraste */
+  --color-texto-secundario: #a0a0a0; /* Gris claro para subtítulos */
+  
+  /* Acentos Golden MJ */
+  --color-dorado: #D4AF37; /* Dorado elegante */
+  --color-dorado-claro: #F3E5AB; /* Dorado al pasar el mouse (hover) */
+  --color-dorado-oscuro: #997A00;
+  
+  /* Estados de Transacción */
+  --color-completado: #4CAF50; /* Verde sutil */
+  --color-rechazado: #F44336; /* Rojo sutil */
+  --color-pendiente: #FF9800; /* Naranja sutil */
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Puedes cambiarla por una fuente más premium luego */
+  margin: 0;
+  padding: 0;
+}/* You can add global styles to this file, and also import other style files */

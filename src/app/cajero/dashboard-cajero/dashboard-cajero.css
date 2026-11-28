@@ -1,0 +1,227 @@
+:host{
+  --negro:            #050403;
+  --negro-profundo:   #000000;
+  --dorado-claro:     #f4d98b;
+  --dorado:           #d4af37;
+  --dorado-oscuro:    #8a6a1f;
+  --dorado-brillo:    #fff6da;
+  --texto:            #f2ead8;
+  --texto-secundario: rgba(242, 234, 216, 0.5);
+
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+*{ box-sizing:border-box; }
+
+:host, .stage{
+  margin:0;
+  padding:0;
+}
+
+/* ===================== FONDO ===================== */
+.stage{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  background:
+    radial-gradient(ellipse 900px 700px at 50% 42%, rgba(255,236,180,0.09) 0%, rgba(255,236,180,0.03) 32%, transparent 65%),
+    radial-gradient(ellipse 1500px 1050px at 50% 50%, #14100a 0%, var(--negro) 55%, var(--negro-profundo) 100%);
+  overflow:hidden;
+  font-family:'Georgia','Iowan Old Style', serif;
+}
+
+.waves-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+}
+
+.wave-path{
+  fill:none;
+  stroke-linecap:round;
+}
+
+.waves-group{
+  animation:driftWaves 34s ease-in-out infinite alternate;
+  transform-origin:50% 50%;
+}
+@keyframes driftWaves{
+  0%   { transform:translate(0,0) scale(1); }
+  100% { transform:translate(-1.2%, 0.8%) scale(1.015); }
+}
+
+/* ---- divisiones suaves, sin marcos ni líneas duras ---- */
+.soft-divider-v{
+  position:absolute;
+  z-index:1;
+  left:50%;
+  top:18%;
+  bottom:18%;
+  width:2px;
+  background:linear-gradient(to bottom,
+    transparent 0%,
+    rgba(244, 217, 139, 0.10) 40%,
+    rgba(244, 217, 139, 0.10) 60%,
+    transparent 100%);
+  filter:blur(10px);
+  pointer-events:none;
+}
+
+.soft-divider-h{
+  position:absolute;
+  z-index:1;
+  top:50%;
+  left:15%;
+  right:15%;
+  height:2px;
+  background:linear-gradient(to right,
+    transparent 0%,
+    rgba(244, 217, 139, 0.08) 40%,
+    rgba(244, 217, 139, 0.08) 60%,
+    transparent 100%);
+  filter:blur(10px);
+  pointer-events:none;
+}
+
+/* ===================== MARCA PEQUEÑA ===================== */
+.brand-mini{
+  position:absolute;
+  z-index:2;
+  top:2.2rem;
+  left:2.5rem;
+  color:var(--dorado-claro);
+  font-size:1.05rem;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  text-shadow:
+    0 0 14px rgba(244, 217, 139, 0.5),
+    0 0 34px rgba(212, 175, 55, 0.22);
+}
+
+/* ===================== CONTENIDO ===================== */
+.cajero-wrapper{
+  position:relative;
+  z-index:2;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4.5rem;
+  padding:2rem;
+}
+
+.service-title{
+  margin:0;
+  color:var(--texto-secundario);
+  font-family:'Helvetica Neue', Arial, sans-serif;
+  font-weight:700;
+  font-size:1rem;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  text-shadow:0 0 20px rgba(244, 217, 139, 0.12);
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:9rem;
+  row-gap:4.5rem;
+  width:100%;
+  max-width:920px;
+}
+
+/* ---- botones de servicio ---- */
+.service-btn{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  background:transparent;
+  border:none;
+  cursor:pointer;
+  padding:0.5rem 0.25rem;
+  transition:transform .35s ease, filter .35s ease;
+}
+
+.service-btn.point-right{
+  justify-content:flex-start;
+}
+
+.service-btn.point-left{
+  justify-content:flex-end;
+}
+
+.service-btn:hover{
+  transform:translateX(4px);
+  filter:brightness(1.15);
+}
+
+.service-btn.point-left:hover{
+  transform:translateX(-4px);
+}
+
+.service-btn:focus-visible{
+  outline:none;
+}
+
+.service-btn:focus-visible .label{
+  text-shadow:
+    0 0 10px rgba(244, 217, 139, 0.7),
+    0 0 26px rgba(212, 175, 55, 0.35);
+}
+
+.label{
+  color:var(--texto);
+  font-family:'Helvetica Neue', Arial, sans-serif;
+  font-weight:500;
+  font-size:1.15rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:text-shadow .35s ease, color .35s ease;
+}
+
+.service-btn:hover .label{
+  color:var(--dorado-brillo);
+  text-shadow:
+    0 0 10px rgba(244, 217, 139, 0.6),
+    0 0 26px rgba(212, 175, 55, 0.3);
+}
+
+/* ---- triángulos: dorados con punta que degrada a negro ---- */
+.tri{
+  width:34px;
+  height:34px;
+  flex-shrink:0;
+  transition:filter .35s ease, transform .35s ease;
+}
+
+.tri-mirror{
+  transform:scaleX(-1);
+}
+
+.service-btn:hover .tri{
+  filter:drop-shadow(0 0 8px rgba(212, 175, 55, 0.55));
+}
+
+@media (max-width: 720px){
+  .services-grid{
+    grid-template-columns:1fr;
+    row-gap:3rem;
+    column-gap:0;
+  }
+  .service-btn.point-left{
+    justify-content:flex-start;
+    flex-direction:row-reverse;
+  }
+  .soft-divider-v{ display:none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .waves-group{ animation:none; }
+  .service-btn, .label, .tri{ transition:none; }
+}
