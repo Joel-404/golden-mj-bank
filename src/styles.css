@@ -1,24 +1,59 @@
-:root {
-  /* Fondo y Textos */
-  --color-fondo: #0a0a0a; /* Negro muy profundo, casi puro */
-  --color-texto: #ffffff; /* Blanco puro para contraste */
-  --color-texto-secundario: #a0a0a0; /* Gris claro para subtítulos */
-  
-  /* Acentos Golden MJ */
-  --color-dorado: #D4AF37; /* Dorado elegante */
-  --color-dorado-claro: #F3E5AB; /* Dorado al pasar el mouse (hover) */
-  --color-dorado-oscuro: #997A00;
-  
-  /* Estados de Transacción */
-  --color-completado: #4CAF50; /* Verde sutil */
-  --color-rechazado: #F44336; /* Rojo sutil */
-  --color-pendiente: #FF9800; /* Naranja sutil */
+/* Estilos globales: solo tokens, reset y piezas de UI compartidas entre módulos. */
+@import './styles/tokens.css';
+@import './styles/ui-compartida.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
 }
 
 body {
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Puedes cambiarla por una fuente más premium luego */
-  margin: 0;
-  padding: 0;
-}/* You can add global styles to this file, and also import other style files */
+  background-color: var(--negro-profundo);
+  color: var(--texto);
+  font-family: var(--fuente-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Transición entre rutas (View Transitions API, activada en app.config.ts) */
+::view-transition-old(root) {
+  animation: gm-vt-salida 0.28s var(--ease-suave) both;
+}
+
+::view-transition-new(root) {
+  animation: gm-vt-entrada 0.42s var(--ease-premium) both;
+}
+
+@keyframes gm-vt-salida {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+    filter: blur(4px);
+  }
+}
+
+@keyframes gm-vt-entrada {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

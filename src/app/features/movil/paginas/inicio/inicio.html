@@ -1,0 +1,188 @@
+<!-- ===== saldo y acciones ===== -->
+<div class="top-section">
+  <div class="balance-block">
+    <span class="balance-amount" [gmCountUp]="cuenta.saldo()"></span>
+    <span class="balance-currency">COP</span>
+  </div>
+
+  <div class="action-buttons">
+    <button class="pill-btn" gmPresion type="button" (click)="ui.proximamente('Agregar fondos')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>Add</span>
+    </button>
+    <button class="pill-btn" gmPresion type="button" (click)="ui.abrirEnvio({ tipo: 'amigo' })">
+      <span>Enviar</span>
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      >
+        <path d="M3 11l18-8-8 18-2-8-8-2z" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<div class="soft-divider" aria-hidden="true"></div>
+
+<!-- ===== transacciones ===== -->
+<div class="transacciones-section">
+  <p class="section-label">Transacciones</p>
+  <div class="movimientos-slider sin-scrollbar">
+    @for (mov of cuenta.movimientos(); track mov.id; let i = $index) {
+      <div class="mov-item" [style.--i]="i">
+        <div class="mov-icon" [class]="mov.tipo">
+          @if (mov.tipo === 'entrada') {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 19V5M6 11l6-6 6 6" />
+            </svg>
+          } @else {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 5v14M6 13l6 6 6-6" />
+            </svg>
+          }
+        </div>
+        <div class="mov-info">
+          <span class="mov-titulo">{{ mov.titulo }}</span>
+          <span class="mov-fecha">{{ mov.fecha | fechaRelativa }}</span>
+        </div>
+        <span class="mov-monto" [class]="mov.tipo">{{ mov.monto | cop: mov.tipo }}</span>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- ===== mis tarjetas ===== -->
+<div class="tarjetas-section">
+  <p class="section-label">Mis Tarjetas</p>
+  <div class="tarjetas-slider sin-scrollbar">
+    @for (card of perfil.tarjetas(); track card.id) {
+      <div class="tarjeta-item" [style.background]="card.colorFondo">
+        <div class="tarjeta-logo">
+          @if (card.tipo === 'golden') {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polygon points="12,2 20,9 12,22 4,9" fill="rgba(255,255,255,0.2)" />
+            </svg>
+            <span class="tarjeta-golden">Golden</span>
+          } @else {
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="8" cy="12" r="6" fill="rgba(255,255,255,0.8)" />
+              <circle cx="16" cy="12" r="6" fill="rgba(255,255,255,0.4)" />
+            </svg>
+          }
+        </div>
+        <div class="tarjeta-info">•••• {{ card.nombreTarjeta }}</div>
+      </div>
+    }
+    <button
+      class="tarjeta-add-btn"
+      gmPresion
+      type="button"
+      (click)="ui.proximamente('Agregar tarjeta')"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>Agregar</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===== accesos rápidos ===== -->
+<div class="quick-actions">
+  <button class="quick-btn" gmPresion type="button" (click)="ui.abrirVista($event, 'rangos')">
+    <svg
+      class="quick-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    >
+      <polygon points="12,2 20,9 12,22 4,9" />
+    </svg>
+    <span>Rangos</span>
+  </button>
+  <button class="quick-btn" gmPresion type="button" (click)="ui.abrirVista($event, 'cartera')">
+    <svg
+      class="quick-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <rect x="4" y="6" width="16" height="13" rx="2.2" />
+      <path d="M4 10h16" />
+    </svg>
+    <span>Cartera</span>
+  </button>
+  <button class="quick-btn" gmPresion type="button" (click)="ui.abrirVista($event, 'metas')">
+    <svg
+      class="quick-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+    >
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="12" cy="12" r="1" />
+    </svg>
+    <span>Metas</span>
+  </button>
+  <button
+    class="quick-btn"
+    gmPresion
+    type="button"
+    [attr.aria-expanded]="mostrarOtros()"
+    (click)="alternarOtros()"
+  >
+    <svg
+      class="quick-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    >
+      <circle cx="5" cy="12" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="19" cy="12" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+    <span>Otros</span>
+  </button>
+</div>
+
+@if (mostrarOtros()) {
+  <div class="otros-panel" #otrosPanel animate.enter="otros-entra" animate.leave="otros-sale">
+    <button class="otros-item" gmPresion type="button" (click)="ui.abrirVista($event, 'cartera')">
+      Tarjetas
+    </button>
+    <button
+      class="otros-item"
+      gmPresion
+      type="button"
+      (click)="ui.abrirVista($event, 'estadisticas')"
+    >
+      Estadísticas
+    </button>
+    <button class="otros-item" gmPresion type="button" (click)="ui.abrirVista($event, 'mapa')">
+      Mapa de cajeros
+    </button>
+    <button class="otros-item" gmPresion type="button" (click)="ui.abrirVista($event, 'soporte')">
+      Soporte
+    </button>
+    <button
+      class="otros-item"
+      gmPresion
+      type="button"
+      (click)="ui.abrirVista($event, 'configuracion')"
+    >
+      Configuración
+    </button>
+  </div>
+}

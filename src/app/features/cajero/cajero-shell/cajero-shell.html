@@ -1,0 +1,63 @@
+<main class="stage">
+  <gm-gold-waves orientacion="horizontal" />
+
+  <!-- ===== barra superior ===== -->
+  <header class="barra">
+    <a class="brand-mini" routerLink="/cajero">Golden MJ</a>
+
+    <div class="sesion">
+      <span class="saludo"
+        >Hola, <b>{{ sesion.usuario() }}</b></span
+      >
+      <gm-temporizador-sesion [restante]="restante()" [total]="totalSegundos" />
+      <button type="button" class="btn-finalizar" (click)="finalizar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 17l-5-5 5-5M5 12h11" />
+        </svg>
+        Finalizar
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== pantalla activa ===== -->
+  <section class="contenido">
+    <router-outlet />
+  </section>
+
+  <footer class="pie">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+      <rect x="5" y="10.5" width="14" height="10" rx="2" />
+      <path d="M8 10.5V8a4 4 0 018 0v2.5" />
+    </svg>
+    Cajero seguro · Cubre el teclado al digitar tu PIN
+  </footer>
+
+  <!-- ===== aviso de inactividad ===== -->
+  @if (mostrarAviso()) {
+    <div class="modal-fondo" animate.enter="aparece" animate.leave="desaparece">
+      <div class="modal" role="alertdialog" aria-labelledby="aviso-titulo">
+        <gm-temporizador-sesion [restante]="restante()" [total]="20" />
+        <h2 id="aviso-titulo">¿Necesitas más tiempo?</h2>
+        <p>Tu sesión se cerrará en {{ restante() }} segundos.</p>
+        <button type="button" class="btn-continuar" (click)="reiniciarInactividad()">
+          Sí, continuar
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- ===== cierre: la tarjeta sale de la ranura ===== -->
+  @if (cajero.cierre(); as motivo) {
+    <div class="cierre" animate.enter="aparece">
+      <div class="ranura-tarjeta">
+        <div class="tarjeta">
+          <span class="chip"></span>
+          <span class="tarjeta-marca">GOLDEN MJ</span>
+          <span class="tarjeta-num">•••• 4098</span>
+        </div>
+      </div>
+      <h2>{{ mensajesCierre[motivo] }}</h2>
+      <p>No olvides retirar tu tarjeta</p>
+    </div>
+  }
+</main>

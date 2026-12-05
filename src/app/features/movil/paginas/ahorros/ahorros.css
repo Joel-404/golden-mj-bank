@@ -1,0 +1,134 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem 1.5rem 2rem;
+  position: relative;
+  min-height: 100%;
+}
+
+.ahorros-header {
+  text-align: left;
+  margin-top: 2.6rem; /* espacio para el ícono de perfil global */
+  margin-bottom: 1.4rem;
+  width: 100%;
+  z-index: 2;
+}
+
+.ahorros-balance-block {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.4rem 0 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ahorros-amount {
+  color: var(--dorado-claro);
+  font-size: clamp(2.2rem, 11vw, 3rem);
+  font-family: var(--fuente-serif);
+  letter-spacing: 1px;
+  text-shadow: 0 0 25px rgba(244, 217, 139, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ahorros-currency {
+  color: var(--texto-secundario);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ahorros-comparativa {
+  color: var(--texto-secundario);
+  font-size: 0.85rem;
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: lowercase;
+}
+
+.tendencia-positiva {
+  color: var(--verde-entrada);
+  font-weight: bold;
+  margin-right: 5px;
+}
+
+.ahorros-actions {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  max-width: 260px;
+  z-index: 2;
+  margin-bottom: 1.8rem;
+}
+
+.ahorros-metas-lista {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.ahorros-meta-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(244, 217, 139, 0.035);
+  border: 1px solid rgba(244, 217, 139, 0.08);
+}
+
+.ahorros-meta-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ahorros-meta-titulo {
+  color: var(--texto);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.ahorros-meta-progreso {
+  color: var(--dorado-claro);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ahorros-meta-detalle {
+  color: var(--texto-secundario);
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+}
+
+.ahorros-meta-aporte {
+  color: var(--dorado-claro);
+  font-size: 0.68rem;
+  letter-spacing: 0.4px;
+}
+
+.mj-watermark {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.8rem;
+  font-family: var(--fuente-serif);
+  font-size: 4.5rem;
+  font-style: italic;
+  line-height: 1;
+  color: transparent;
+  background: linear-gradient(135deg, var(--dorado-claro), var(--dorado-oscuro));
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}

@@ -1,0 +1,26 @@
+<form class="login-wrapper" (ngSubmit)="enviar()">
+  <h1 class="brand-title">Golden MJ</h1>
+  <p class="subtitle">Acceso privado</p>
+
+  <div class="input-group">
+    <input
+      type="text"
+      placeholder="Usuario"
+      autocomplete="username"
+      name="usuario"
+      [ngModel]="usuario()"
+      (ngModelChange)="usuario.set($event)"
+    />
+  </div>
+
+  <gm-pin-dots class="pin-group" [(valor)]="pin" [estado]="estado()" (completado)="enviar()" />
+
+  <button
+    class="btn-golden"
+    type="submit"
+    [disabled]="pin().length < 4"
+    [class.cargando]="estado() === 'exito'"
+  >
+    {{ estado() === 'exito' ? 'Bienvenido' : 'Ingresar' }}
+  </button>
+</form>

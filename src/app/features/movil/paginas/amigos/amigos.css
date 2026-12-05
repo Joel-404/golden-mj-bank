@@ -1,0 +1,280 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0.3rem 2rem;
+  min-height: 100%;
+}
+
+/* sin esto, la fila de recientes (que tiene scroll) se encogía a 0 de alto */
+:host > * {
+  flex-shrink: 0;
+}
+
+/* ---------- encabezado ---------- */
+.encabezado {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 2.6rem; /* espacio para el ícono de perfil global */
+  margin-bottom: 1rem;
+}
+
+.encabezado .section-label {
+  margin: 0 0 0.3rem;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--dorado-claro);
+  font-family: var(--fuente-serif);
+  font-weight: 400;
+  font-size: 1.45rem;
+}
+
+.contador {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(244, 217, 139, 0.12);
+  color: var(--dorado-claro);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ---------- buscador ---------- */
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.95rem;
+  border-radius: 16px;
+  background: rgba(244, 217, 139, 0.05);
+  border: 1px solid transparent;
+  color: var(--texto-secundario);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.buscador:focus-within {
+  border-color: rgba(244, 217, 139, 0.35);
+  background: rgba(244, 217, 139, 0.08);
+}
+
+.buscador svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.subtitulo {
+  margin: 1.2rem 0 0.7rem;
+  color: var(--texto-secundario);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+/* ---------- recientes ---------- */
+.recientes {
+  display: flex;
+  gap: 0.9rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.1rem 0.3rem;
+}
+
+.reciente {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+  animation: aparece 0.5s var(--ease-rebote) backwards;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* anillo con el color del rango, que gira suavemente */
+.anillo {
+  position: relative;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--color), rgba(244, 217, 139, 0.15), var(--color));
+  transition: transform 0.3s var(--ease-rebote);
+}
+
+.reciente:hover .anillo {
+  transform: scale(1.06);
+}
+
+.reciente-nombre {
+  max-width: 60px;
+  font-size: 0.66rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- avatar ---------- */
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-family: var(--fuente-serif);
+  font-size: 0.85rem;
+  box-shadow:
+    0 0 0 2px #0b0906,
+    0 0 0 3.5px var(--color, transparent),
+    0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.avatar.grande {
+  width: 50px;
+  height: 50px;
+  font-size: 1rem;
+  box-shadow: 0 0 0 2.5px #0b0906;
+}
+
+/* ---------- lista ---------- */
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.amigo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid rgba(244, 217, 139, 0.06);
+  border-radius: 18px;
+  background: rgba(244, 217, 139, 0.03);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+  animation: entra 0.45s var(--ease-premium) backwards;
+  animation-delay: calc(0.1s + var(--i) * 55ms);
+}
+
+.amigo:hover {
+  background: rgba(244, 217, 139, 0.07);
+  border-color: rgba(244, 217, 139, 0.18);
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.nombre {
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta {
+  display: flex;
+  white-space: nowrap;
+  overflow: hidden;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--texto-secundario);
+  font-size: 0.64rem;
+}
+
+.punto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.enviar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.38rem 0.7rem;
+  border-radius: 20px;
+  background: rgba(244, 217, 139, 0.1);
+  color: var(--dorado-claro);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.enviar svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.3s ease;
+}
+
+.amigo:hover .enviar {
+  background: linear-gradient(135deg, var(--dorado-claro), var(--dorado-oscuro));
+  color: #0a0602;
+}
+
+.amigo:hover .enviar svg {
+  transform: translateX(2px);
+}
+
+.vacio {
+  padding: 1.2rem 0;
+  color: var(--texto-secundario);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reciente,
+  .amigo {
+    animation: none;
+  }
+}

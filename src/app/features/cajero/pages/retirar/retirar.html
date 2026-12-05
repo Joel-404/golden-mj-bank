@@ -1,0 +1,202 @@
+@switch (paso()) {
+  <!-- ===================== 1. ELEGIR MONTO ===================== -->
+  @case ('monto') {
+    <div class="paso">
+      <gm-pantalla-header
+        eyebrow="Retiro"
+        titulo="¿Cuánto deseas retirar?"
+        [subtitulo]="'Disponible: ' + (cuenta.saldo() | cop)"
+        (volver)="volver()"
+      />
+
+      <div class="montos">
+        <div class="columna escalonado">
+          @for (m of montosIzq; track m; let i = $index) {
+            <gm-boton-lateral
+              lado="izq"
+              [style.--i]="i"
+              [deshabilitado]="m > cuenta.saldo()"
+              (presionar)="elegirMonto(m)"
+            >
+              {{ m | cop }}
+            </gm-boton-lateral>
+          }
+        </div>
+        <div class="columna escalonado">
+          @for (m of montosDer; track m; let i = $index) {
+            <gm-boton-lateral
+              lado="der"
+              [style.--i]="i"
+              [deshabilitado]="m > cuenta.saldo()"
+              (presionar)="elegirMonto(m)"
+            >
+              {{ m | cop }}
+            </gm-boton-lateral>
+          }
+          <gm-boton-lateral lado="der" [style.--i]="3" (presionar)="abrirOtroValor()"
+            >Otro valor</gm-boton-lateral
+          >
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- ===================== 2. OTRO VALOR ===================== -->
+  @case ('otro') {
+    <div class="paso">
+      <gm-pantalla-header
+        eyebrow="Retiro"
+        titulo="Otro valor"
+        [subtitulo]="'Múltiplos de $10.000 · máximo ' + (maximo | cop)"
+        textoVolver="Montos"
+        (volver)="volver()"
+      />
+
+      <div class="dos-columnas">
+        <div class="display">
+          <span #cifra class="cifra" [class.vacia]="!digitado()">{{ montoDigitado() | cop }}</span>
+          <span class="subrayado" [class.error]="errorDigitado()"></span>
+          <p class="texto-error">{{ errorDigitado() }}</p>
+          <p class="texto-ayuda">También puedes usar el teclado de tu computador</p>
+        </div>
+
+        <gm-numeric-keypad
+          class="teclado"
+          variante="cajero"
+          [escucharTeclado]="true"
+          [confirmarHabilitado]="!!digitado() && !errorDigitado()"
+          (digito)="agregarDigito($event)"
+          (borrar)="borrarDigito()"
+          (confirmar)="confirmarOtroValor()"
+        />
+      </div>
+    </div>
+  }
+
+  <!-- ===================== 3. CONFIRMAR ===================== -->
+  @case ('confirmar') {
+    <div class="paso">
+      <gm-pantalla-header
+        eyebrow="Retiro"
+        titulo="Confirma tu retiro"
+        textoVolver="Cambiar"
+        (volver)="volver()"
+      />
+
+      <div class="resumen escalonado">
+        <div class="resumen-fila destacada" style="--i: 1">
+          <span>Valor a retirar</span><strong>{{ monto() | cop }}</strong>
+        </div>
+        <div class="resumen-fila" style="--i: 2">
+          <span>Costo de la transacción</span><strong>$0 · Golden</strong>
+        </div>
+        <div class="resumen-fila" style="--i: 3">
+          <span>Billetes</span><strong>{{ desglose() }}</strong>
+        </div>
+        <div class="resumen-fila" style="--i: 4">
+          <span>Saldo después</span><strong>{{ cuenta.saldo() - monto() | cop }}</strong>
+        </div>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="btn-linea" (click)="volver()">Cambiar valor</button>
+        <button type="button" class="btn-oro" (click)="pedirPin()">Confirmar</button>
+      </div>
+    </div>
+  }
+
+  <!-- ===================== 4. PIN ===================== -->
+  @case ('pin') {
+    <div class="paso">
+      <gm-pantalla-header
+        eyebrow="Seguridad"
+        titulo="Digita tu PIN"
+        [subtitulo]="'Para retirar ' + (monto() | cop)"
+        textoVolver="Atrás"
+        (volver)="volver()"
+      />
+
+      <div class="dos-columnas">
+        <div class="pin-col">
+          <svg
+            class="candado"
+            [class.abierto]="estadoPin() === 'exito'"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+          >
+            <rect x="5" y="10.5" width="14" height="10" rx="2" />
+            <path class="arco" d="M8 10.5V8a4 4 0 018 0v2.5" />
+          </svg>
+          <gm-pin-dots
+            variante="solido"
+            [soloLectura]="true"
+            [valor]="pin()"
+            [estado]="estadoPin()"
+          />
+          <p class="texto-error">
+            @if (estadoPin() === 'error') {
+              PIN incorrecto · te quedan {{ sesion.intentosRestantes() }} intentos
+            }
+          </p>
+        </div>
+
+        <gm-numeric-keypad
+          class="teclado"
+          variante="cajero"
+          [escucharTeclado]="estadoPin() === 'normal'"
+          [confirmarHabilitado]="false"
+          (digito)="digitoPin($event)"
+          (borrar)="borrarPin()"
+        />
+      </div>
+    </div>
+  }
+
+  <!-- ===================== 5. PROCESANDO ===================== -->
+  @case ('procesando') {
+    <div class="paso">
+      <gm-procesando [mensajes]="mensajesProceso" />
+    </div>
+  }
+
+  <!-- ===================== 6. DISPENSANDO ===================== -->
+  @case ('dispensando') {
+    <div class="paso">
+      <gm-pantalla-header
+        eyebrow="Retiro"
+        titulo="Tu dinero está saliendo"
+        [mostrarVolver]="false"
+      />
+      <gm-dispensador [billetes]="billetes()" (tomado)="dineroTomado()" />
+    </div>
+  }
+
+  <!-- ===================== 7. LISTO ===================== -->
+  @case ('listo') {
+    @if (movimiento(); as mov) {
+      <div class="paso listo">
+        <div class="listo-info escalonado">
+          <gm-success-check [tamano]="92" />
+          <h2 class="listo-titulo" style="--i: 2">Retiro exitoso</h2>
+          <p class="listo-monto" style="--i: 3">{{ mov.monto | cop }}</p>
+          <p class="texto-ayuda" style="--i: 4">¿Deseas realizar otra operación?</p>
+          <div class="acciones" style="--i: 5">
+            <button type="button" class="btn-linea" (click)="finalizar()">No, finalizar</button>
+            <button type="button" class="btn-oro" (click)="alMenu()">Sí, otra operación</button>
+          </div>
+        </div>
+
+        <gm-recibo
+          titulo="Comprobante de retiro"
+          [monto]="mov.monto"
+          [saldo]="cuenta.saldo()"
+          [referencia]="mov.referencia"
+          [fecha]="mov.fecha"
+          [filas]="[{ etiqueta: 'Costo', valor: '$0' }]"
+        />
+      </div>
+    }
+  }
+}

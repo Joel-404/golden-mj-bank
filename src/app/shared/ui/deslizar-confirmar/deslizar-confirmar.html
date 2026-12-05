@@ -1,0 +1,43 @@
+<div class="pista" #pista [class.listo]="listo()" [class.arrastrando]="arrastrando()">
+  <!-- relleno dorado que sigue a la perilla -->
+  <span class="relleno" [style.width.px]="x() + 52"></span>
+  <span class="texto" [style.opacity]="1 - progreso() * 1.4">{{ texto() }}</span>
+
+  <button
+    #perilla
+    type="button"
+    class="perilla"
+    [class.arrastrando]="arrastrando()"
+    [style.transform]="'translateX(' + x() + 'px)'"
+    [attr.aria-label]="texto()"
+    (pointerdown)="empezar($event)"
+    (pointermove)="mover($event)"
+    (pointerup)="soltar()"
+    (pointercancel)="soltar()"
+    (keydown.enter)="confirmar()"
+    (keydown.space)="confirmar(); $event.preventDefault()"
+  >
+    @if (!listo()) {
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      >
+        <path d="M6 7l5 5-5 5M12 7l5 5-5 5" />
+      </svg>
+    } @else {
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </svg>
+    }
+  </button>
+</div>

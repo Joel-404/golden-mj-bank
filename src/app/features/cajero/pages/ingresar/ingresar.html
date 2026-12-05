@@ -1,0 +1,149 @@
+@switch (paso()) {
+  <!-- ===================== 1. INSERTAR BILLETES ===================== -->
+  @case ('insertar') {
+    <div class="paso">
+      <gm-pantalla-header
+        eyebrow="Consignación"
+        titulo="Inserta tus billetes"
+        subtitulo="Toca cada billete para meterlo en la ranura"
+        [textoVolver]="insertados().length ? 'Devolver' : 'Menú'"
+        (volver)="alMenu()"
+      />
+
+      <div class="dos-columnas">
+        <!-- ranura del depositario -->
+        <div class="depositario">
+          <div class="ranura"><span class="luz" [class.activa]="vuelos().length"></span></div>
+          <div class="entrada">
+            @for (v of vuelos(); track v.id) {
+              <div class="billete-vuela" [class]="'d' + v.denominacion">
+                {{ v.denominacion | cop }}
+              </div>
+            }
+          </div>
+
+          <div class="contador">
+            <span class="contador-total" [gmCountUp]="total()" [duracion]="500"></span>
+            <span class="contador-billetes">
+              {{ insertados().length }} {{ insertados().length === 1 ? 'billete' : 'billetes' }}
+            </span>
+          </div>
+          <p class="texto-error">{{ aviso() }}</p>
+        </div>
+
+        <!-- billetes disponibles para insertar -->
+        <div class="fajos escalonado">
+          @for (d of denominaciones; track d; let i = $index) {
+            <button
+              type="button"
+              class="fajo"
+              [class]="'d' + d"
+              [style.--i]="i"
+              (click)="insertar(d)"
+            >
+              <span class="fajo-mas">+</span>
+              <span class="fajo-valor">{{ d | cop }}</span>
+              <span class="fajo-marca">MJ</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="acciones">
+        <button
+          type="button"
+          class="btn-linea"
+          [disabled]="!insertados().length"
+          (click)="deshacer()"
+        >
+          Deshacer último
+        </button>
+        <button type="button" class="btn-oro" [disabled]="!insertados().length" (click)="contar()">
+          Contar billetes
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- ===================== 2. CONTANDO ===================== -->
+  @case ('contando') {
+    <div class="paso">
+      <gm-pantalla-header
+        eyebrow="Consignación"
+        titulo="Contando tus billetes"
+        [mostrarVolver]="false"
+      />
+      <div class="contadora" aria-hidden="true">
+        @for (b of [0, 1, 2, 3, 4, 5]; track b) {
+          <span class="hoja" [style.--i]="b"></span>
+        }
+      </div>
+      <span class="total-contando" [gmCountUp]="total()" [desde]="0" [duracion]="1900"></span>
+    </div>
+  }
+
+  <!-- ===================== 3. CONFIRMAR ===================== -->
+  @case ('confirmar') {
+    <div class="paso">
+      <gm-pantalla-header
+        eyebrow="Consignación"
+        titulo="Confirma la consignación"
+        [mostrarVolver]="false"
+      />
+
+      <div class="resumen escalonado">
+        @for (g of grupos(); track g.denominacion; let i = $index) {
+          <div class="resumen-fila" [style.--i]="i">
+            <span>{{ g.cantidad }} × {{ g.denominacion | cop }}</span>
+            <strong>{{ g.cantidad * g.denominacion | cop }}</strong>
+          </div>
+        }
+        <div class="resumen-fila destacada" [style.--i]="grupos().length">
+          <span>Total a consignar</span><strong>{{ total() | cop }}</strong>
+        </div>
+        <div class="resumen-fila" [style.--i]="grupos().length + 1">
+          <span>Saldo después</span><strong>{{ cuenta.saldo() + total() | cop }}</strong>
+        </div>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="btn-linea" (click)="alMenu()">Devolver billetes</button>
+        <button type="button" class="btn-oro" (click)="confirmar()">Confirmar</button>
+      </div>
+    </div>
+  }
+
+  <!-- ===================== 4. PROCESANDO ===================== -->
+  @case ('procesando') {
+    <div class="paso">
+      <gm-procesando [mensajes]="mensajesProceso" />
+    </div>
+  }
+
+  <!-- ===================== 5. LISTO ===================== -->
+  @case ('listo') {
+    @if (movimiento(); as mov) {
+      <div class="paso listo">
+        <div class="listo-info escalonado">
+          <gm-success-check [tamano]="92" />
+          <h2 class="listo-titulo" style="--i: 2">Consignación exitosa</h2>
+          <p class="listo-monto" style="--i: 3">{{ mov.monto | cop }}</p>
+          <p class="texto-ayuda" style="--i: 4">¿Deseas realizar otra operación?</p>
+          <div class="acciones" style="--i: 5">
+            <button type="button" class="btn-linea" (click)="finalizar()">No, finalizar</button>
+            <button type="button" class="btn-oro" (click)="alMenu()">Sí, otra operación</button>
+          </div>
+        </div>
+
+        <gm-recibo
+          titulo="Comprobante de consignación"
+          [monto]="mov.monto"
+          [saldo]="cuenta.saldo()"
+          [referencia]="mov.referencia"
+          [fecha]="mov.fecha"
+          [filas]="[{ etiqueta: 'Billetes', valor: insertados().length + '' }]"
+        />
+      </div>
+    }
+  }
+}

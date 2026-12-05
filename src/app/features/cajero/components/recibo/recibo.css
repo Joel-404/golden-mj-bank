@@ -1,0 +1,122 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 290px;
+}
+
+.impresora {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 16px;
+  border-radius: 10px;
+  background: linear-gradient(to bottom, #000, #1a140b);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(244, 217, 139, 0.12);
+}
+
+.boca {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(244, 217, 139, 0.35);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+}
+
+.papel-wrap {
+  width: 256px;
+  margin-top: -8px;
+  overflow: hidden;
+  /* sombra que proyecta el papel */
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5));
+}
+
+.papel {
+  padding: 1.4rem 1.2rem 1.6rem;
+  background: #f6f0e1;
+  color: #2a2216;
+  font-family: 'Courier New', ui-monospace, monospace;
+  font-size: 0.72rem;
+  /* borde inferior dentado */
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
+    12px 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+  transform: translateY(-100%);
+  /* steps(): el papel avanza a saltitos, como una impresora térmica */
+  animation: imprime 2.2s steps(22, end) 0.3s forwards;
+}
+
+@keyframes imprime {
+  to {
+    transform: translateY(0);
+  }
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.marca {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+}
+
+.tipo {
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.linea {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.18rem 0;
+}
+
+.separador {
+  margin: 0.7rem 0;
+  border-top: 1px dashed rgba(42, 34, 22, 0.45);
+}
+
+.total {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.gracias {
+  margin: 1rem 0 0.8rem;
+  text-align: center;
+  font-size: 0.66rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.codigo {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  height: 30px;
+}
+
+.codigo i {
+  display: block;
+  background: #2a2216;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .papel {
+    animation: none;
+    transform: none;
+  }
+}

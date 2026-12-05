@@ -1,0 +1,122 @@
+@if (ui.vistaActiva(); as vista) {
+  <div
+    class="expand-view-container"
+    [style.--origin-x]="ui.origen().x"
+    [style.--origin-y]="ui.origen().y"
+    [class.open]="ui.vistaAbierta()"
+  >
+    <gm-gold-waves orientacion="vertical" />
+
+    <!-- ===== animación de carga (sin textos) ===== -->
+    <div class="expand-loader" [class.fade-out]="!ui.mostrarLoader()">
+      @switch (vista) {
+        @case ('cartera') {
+          <div class="anim-wrapper cartera-wrapper">
+            <svg
+              class="cartera-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+            >
+              <path
+                d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"
+              />
+              <path
+                d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21"
+              />
+              <path d="M22 14H18C16.8954 14 16 13.1046 16 12C16 10.8954 16.8954 10 18 10H22" />
+            </svg>
+            <div class="billete billete-1"><span>$</span></div>
+            <div class="billete billete-2"><span>$</span></div>
+            <div class="billete billete-3"><span>$</span></div>
+          </div>
+        }
+        @case ('metas') {
+          <div class="anim-wrapper">
+            <svg
+              class="metas-target-loader"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <circle class="meta-ring meta-ring-outer" cx="12" cy="12" r="8.5" />
+              <circle class="meta-ring meta-ring-inner" cx="12" cy="12" r="4.5" />
+              <circle class="meta-dot" cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+        }
+        @default {
+          <div class="anim-wrapper">
+            <svg
+              class="bouncing-logo"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              @switch (vista) {
+                @case ('mapa') {
+                  <path d="M4 6l5-3 6 3 5-3v15l-5 3-6-3-5 3V6zM9 3v15M15 6v15" />
+                }
+                @case ('estadisticas') {
+                  <path d="M4 19V5M4 19h16M8 16v-5M12 16V7M16 16V9" />
+                }
+                @case ('soporte') {
+                  <path
+                    d="M12 3a8 8 0 00-8 8v3a3 3 0 003 3h1v-6H6a6 6 0 0112 0h-2v6h1a3 3 0 003-3v-3a8 8 0 00-8-8z"
+                  />
+                }
+                @case ('configuracion') {
+                  <path
+                    d="M12 8a4 4 0 100 8 4 4 0 000-8zm0-5v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10l1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"
+                  />
+                }
+                @default {
+                  <polygon points="12,2 20,9 12,22 4,9" />
+                }
+              }
+            </svg>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- ===== botón de regresar ===== -->
+    @if (!ui.mostrarLoader()) {
+      <button class="btn-back" type="button" aria-label="Regresar" (click)="ui.cerrarVista()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+    }
+
+    <!-- ===== contenido de cada vista (componente propio) ===== -->
+    <div class="expand-body">
+      @switch (vista) {
+        @case ('rangos') {
+          <gm-vista-rangos />
+        }
+        @case ('cartera') {
+          <gm-vista-cartera />
+        }
+        @case ('metas') {
+          <gm-vista-metas />
+        }
+        @case ('mapa') {
+          <gm-vista-mapa />
+        }
+        @case ('estadisticas') {
+          <gm-vista-estadisticas />
+        }
+        @case ('soporte') {
+          <gm-vista-ajustes tipo="soporte" />
+        }
+        @case ('configuracion') {
+          <gm-vista-ajustes tipo="configuracion" />
+        }
+      }
+    </div>
+  </div>
+}

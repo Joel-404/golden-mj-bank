@@ -1,0 +1,120 @@
+<div class="metas-view sin-scrollbar">
+  <h2 class="expand-titulo">Metas</h2>
+
+  @if (!mostrarFormulario()) {
+    <div class="metas-lista">
+      @for (meta of store.metas(); track meta.id; let i = $index) {
+        <div class="metas-view-card" [style.--i]="i">
+          <svg
+            class="metas-view-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.3"
+          >
+            <circle cx="12" cy="12" r="8.5" />
+            <circle cx="12" cy="12" r="4.5" />
+            <circle cx="12" cy="12" r="1" />
+          </svg>
+          <button
+            class="meta-menu-btn"
+            type="button"
+            (click)="alternarMenu(meta.id)"
+            aria-label="Opciones de meta"
+          >
+            •••
+          </button>
+          @if (menuAbierto() === meta.id) {
+            <div class="meta-menu">
+              <button type="button" (click)="abrirFormulario(meta)">Editar</button>
+              <button type="button" (click)="eliminar(meta.id)">Eliminar</button>
+            </div>
+          }
+          <span class="metas-view-titulo">{{ meta.titulo }}</span>
+          <div class="ahorros-meta-barra">
+            <div class="ahorros-meta-barra-fill" [style.width.%]="store.progreso(meta)"></div>
+          </div>
+          <span class="metas-view-detalle"
+            >{{ meta.ahorrado | cop }} de {{ meta.objetivo | cop }} ({{
+              store.progreso(meta)
+            }}%)</span
+          >
+          @if (meta.fechaInicio || meta.fechaFin) {
+            <span class="metas-view-fechas"
+              >{{ meta.fechaInicio || '—' }} → {{ meta.fechaFin || '—' }}</span
+            >
+          }
+          @if (store.aporteSugerido(meta); as aporte) {
+            <span class="metas-view-aporte"
+              >Para cumplirla: {{ aporte }} {{ store.nombreFrecuencia(meta) }}</span
+            >
+          }
+        </div>
+      }
+      <button class="amigo-add-btn meta-add-btn" type="button" (click)="abrirFormulario()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>Crear nueva meta</span>
+      </button>
+    </div>
+  } @else {
+    <!-- formulario para crear/editar, con fechas opcionales -->
+    <form class="meta-form" (ngSubmit)="guardar()">
+      <label class="meta-form-label">
+        Nombre de la meta
+        <input
+          class="meta-form-input"
+          type="text"
+          [(ngModel)]="form.titulo"
+          name="titulo"
+          placeholder="Ej. Viaje a Cartagena"
+        />
+      </label>
+
+      <label class="meta-form-label">
+        Objetivo (COP)
+        <input
+          class="meta-form-input"
+          type="number"
+          min="1"
+          [(ngModel)]="form.objetivo"
+          name="objetivo"
+          placeholder="500000"
+        />
+      </label>
+
+      <div class="meta-form-fechas">
+        <label class="meta-form-label">
+          Desde <span class="meta-form-opcional">(opcional)</span>
+          <input
+            class="meta-form-input"
+            type="date"
+            [(ngModel)]="form.fechaInicio"
+            name="fechaInicio"
+          />
+        </label>
+        <label class="meta-form-label">
+          Hasta <span class="meta-form-opcional">(opcional)</span>
+          <input class="meta-form-input" type="date" [(ngModel)]="form.fechaFin" name="fechaFin" />
+        </label>
+      </div>
+
+      <label class="meta-form-label">
+        Frecuencia de aporte
+        <select class="meta-form-input" [(ngModel)]="form.frecuencia" name="frecuencia">
+          <option value="diaria">Diariamente</option>
+          <option value="quincenal">Quincenalmente</option>
+          <option value="mensual">Mensualmente</option>
+        </select>
+      </label>
+
+      <div class="meta-form-actions">
+        <button class="meta-form-cancelar" type="button" (click)="mostrarFormulario.set(false)">
+          Cancelar
+        </button>
+        <button class="pill-btn meta-form-guardar" type="submit">Guardar</button>
+      </div>
+    </form>
+  }
+</div>

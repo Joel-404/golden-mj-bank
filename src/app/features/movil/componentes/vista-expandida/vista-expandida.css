@@ -1,0 +1,298 @@
+:host {
+  display: contents;
+}
+
+/* ---------- contenedor: círculo que crece desde el punto tocado ---------- */
+.expand-view-container {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  background: var(--negro);
+  clip-path: circle(0px at var(--origin-x) var(--origin-y));
+  transition: clip-path 0.5s var(--ease-suave);
+  display: flex;
+  flex-direction: column;
+}
+
+.expand-view-container.open {
+  clip-path: circle(150% at var(--origin-x) var(--origin-y));
+}
+
+.expand-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 105;
+  background: var(--negro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+
+.expand-loader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.anim-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* 1. diamante rebotando (rangos y demás vistas) */
+.bouncing-logo {
+  width: 65px;
+  height: 65px;
+  color: var(--dorado-claro);
+  animation: bounceSmooth 1.5s infinite cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+@keyframes bounceSmooth {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+  }
+  50% {
+    transform: translateY(-30px) scale(1.15);
+    filter: drop-shadow(0 0 40px rgba(212, 175, 55, 1));
+  }
+}
+
+/* 2. cartera: billetera elástica + billetes volando */
+.cartera-wrapper {
+  overflow: hidden;
+}
+
+.cartera-icon {
+  width: 70px;
+  height: 70px;
+  color: var(--dorado-claro);
+  z-index: 5;
+  animation: carteraSalto 2s var(--ease-rebote) forwards;
+}
+
+@keyframes carteraSalto {
+  0% {
+    transform: translateY(-120px) scale(0.5) rotate(-15deg);
+    opacity: 0;
+  }
+  40% {
+    transform: translateY(15px) scale(1.1) rotate(5deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.8));
+  }
+  60% {
+    transform: translateY(-15px) scale(1) rotate(-2deg);
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.5));
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+    filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.8));
+  }
+}
+
+.billete {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 45px;
+  height: 22px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(191, 227, 176, 0.1), rgba(191, 227, 176, 0.25));
+  border: 1px solid rgba(191, 227, 176, 0.6);
+  color: var(--verde-entrada);
+  font-size: 12px;
+  font-weight: bold;
+  opacity: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.billete-1 {
+  animation: vuela1 1.2s 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+.billete-2 {
+  animation: vuela2 1.2s 0.7s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+.billete-3 {
+  animation: vuela3 1.2s 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes vuela1 {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-90px, -120px) rotate(-45deg) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes vuela2 {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(10px, -140px) rotate(15deg) scale(1.1);
+    opacity: 0;
+  }
+}
+@keyframes vuela3 {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(80px, -100px) rotate(45deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* 3. metas: el ícono se dibuja anillo por anillo */
+.metas-target-loader {
+  width: 90px;
+  height: 90px;
+  color: var(--dorado-claro);
+  transform: rotate(-90deg);
+}
+
+.meta-ring {
+  stroke-linecap: round;
+}
+
+.meta-ring-outer {
+  stroke-dasharray: 53.4;
+  stroke-dashoffset: 53.4;
+  animation:
+    anilloDibuja 0.65s var(--ease-suave) forwards,
+    brilloMeta 1.7s ease forwards;
+}
+
+.meta-ring-inner {
+  stroke-dasharray: 28.3;
+  stroke-dashoffset: 28.3;
+  animation:
+    anilloDibuja 0.5s var(--ease-suave) 0.45s forwards,
+    brilloMeta 1.7s ease forwards;
+}
+
+.meta-dot {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transform: scale(0);
+  opacity: 0;
+  animation: puntoAparece 0.35s var(--ease-rebote) 0.9s forwards;
+}
+
+@keyframes anilloDibuja {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes puntoAparece {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes brilloMeta {
+  0%,
+  50% {
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.25));
+  }
+  78% {
+    filter: drop-shadow(0 0 26px rgba(212, 175, 55, 0.9));
+  }
+  100% {
+    filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.5));
+  }
+}
+
+/* ---------- botón de regresar (debajo de la isla dinámica) ---------- */
+.btn-back {
+  position: absolute;
+  top: 3.4rem;
+  left: 1.4rem;
+  z-index: 110;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(244, 217, 139, 0.05);
+  border: 1px solid rgba(244, 217, 139, 0.2);
+  color: var(--dorado-claro);
+  cursor: pointer;
+  animation: entraBack 0.4s ease 0.1s backwards;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+@keyframes entraBack {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+.btn-back:hover {
+  background: rgba(244, 217, 139, 0.15);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-back svg {
+  width: 22px;
+  height: 22px;
+}
+
+.expand-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* cada vista ocupa todo el cuerpo */
+.expand-body > * {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand-view-container {
+    transition: none;
+  }
+  .bouncing-logo,
+  .cartera-icon,
+  .billete,
+  .btn-back {
+    animation: none;
+  }
+}

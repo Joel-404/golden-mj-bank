@@ -1,0 +1,48 @@
+<gm-device-frame>
+  <div class="stage">
+    <gm-gold-waves orientacion="vertical" />
+
+    <!-- ícono de perfil: persiste en Home / Ahorros / Amigos -->
+    <button
+      class="avatar-btn"
+      type="button"
+      gmPresion="circulo"
+      (click)="ui.perfilAbierto.set(true)"
+      aria-label="Ver perfil"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="12" cy="8.2" r="3.4" />
+        <path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5" />
+      </svg>
+    </button>
+
+    <!-- páginas deslizables: home / ahorros / amigos -->
+    <div class="pages-viewport">
+      <div
+        class="pages-track"
+        [style.transform]="'translateX(' + -ui.paginaIndex() * (100 / 3) + '%)'"
+      >
+        <gm-pagina-inicio
+          class="page sin-scrollbar"
+          [attr.inert]="ui.paginaIndex() !== 0 ? '' : null"
+        />
+        <gm-pagina-ahorros
+          class="page sin-scrollbar"
+          [attr.inert]="ui.paginaIndex() !== 1 ? '' : null"
+        />
+        <gm-pagina-amigos
+          class="page sin-scrollbar"
+          [attr.inert]="ui.paginaIndex() !== 2 ? '' : null"
+        />
+      </div>
+    </div>
+
+    <!-- paneles flotantes (cada uno decide cuándo mostrarse) -->
+    <gm-transfer-sheet />
+    <gm-envio-flujo />
+    <gm-perfil-drawer />
+    <gm-vista-expandida />
+    <gm-bottom-nav />
+    <gm-aviso />
+  </div>
+</gm-device-frame>

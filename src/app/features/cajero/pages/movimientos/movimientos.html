@@ -1,0 +1,101 @@
+<div class="paso">
+  <gm-pantalla-header
+    eyebrow="Consulta"
+    titulo="Movimientos"
+    subtitulo="Tus últimas 20 operaciones"
+    (volver)="alMenu()"
+  />
+
+  <div class="panel">
+    <!-- ===== resumen del mes ===== -->
+    <div class="resumen-mes">
+      <div class="pastilla entrada">
+        <span>Entradas del mes</span>
+        <strong [gmCountUp]="cuenta.resumenMes().entradas" [desde]="0"></strong>
+      </div>
+      <div class="pastilla salida">
+        <span>Salidas del mes</span>
+        <strong [gmCountUp]="cuenta.resumenMes().salidas" [desde]="0"></strong>
+      </div>
+    </div>
+
+    <!-- ===== filtros con indicador que se desliza ===== -->
+    <div class="segmentado" role="tablist" [style.--indice]="indiceFiltro()">
+      <span class="indicador" aria-hidden="true"></span>
+      @for (f of filtros; track f.id) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="filtro() === f.id"
+          [class.activo]="filtro() === f.id"
+          (click)="filtro.set(f.id)"
+        >
+          {{ f.texto }}
+        </button>
+      }
+    </div>
+
+    <!-- ===== lista agrupada por día ===== -->
+    <div class="lista sin-scrollbar">
+      @for (grupo of grupos(); track grupo.dia + filtro(); let g = $index) {
+        <p class="dia">{{ grupo.dia }}</p>
+        @for (mov of grupo.movimientos; track mov.id; let i = $index) {
+          <div class="mov" [class.abierto]="abierto() === mov.id" [style.--i]="g * 3 + i">
+            <button
+              type="button"
+              class="mov-fila"
+              [attr.aria-expanded]="abierto() === mov.id"
+              (click)="alternar(mov.id)"
+            >
+              <span class="mov-icono" [class]="mov.tipo">
+                @if (mov.tipo === 'entrada') {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 19V5M6 11l6-6 6 6" />
+                  </svg>
+                } @else {
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 5v14M6 13l6 6 6-6" />
+                  </svg>
+                }
+              </span>
+              <span class="mov-info">
+                <span class="mov-titulo">{{ mov.titulo }}</span>
+                <span class="mov-hora"
+                  >{{ mov.fecha | date: 'h:mm a' }} · {{ nombreCanal[mov.canal] }}</span
+                >
+              </span>
+              <span class="mov-monto" [class]="mov.tipo">{{ mov.monto | cop: mov.tipo }}</span>
+              <svg
+                class="chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+
+            <!-- detalle desplegable (grid-template-rows 0fr → 1fr) -->
+            <div class="detalle">
+              <div class="detalle-interno">
+                <div>
+                  <span>Referencia</span><b>{{ mov.referencia }}</b>
+                </div>
+                <div>
+                  <span>Fecha</span><b>{{ mov.fecha | date: 'd MMM y, h:mm a' }}</b>
+                </div>
+                <div>
+                  <span>Canal</span><b>{{ nombreCanal[mov.canal] }}</b>
+                </div>
+                <div><span>Estado</span><b class="ok">Completado</b></div>
+              </div>
+            </div>
+          </div>
+        }
+      } @empty {
+        <p class="vacio">No hay movimientos con este filtro.</p>
+      }
+    </div>
+  </div>
+</div>

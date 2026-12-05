@@ -1,0 +1,194 @@
+:host {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.nodo {
+  width: 84px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+  animation: entraNodo 0.5s var(--ease-rebote) backwards;
+}
+
+.nodo.destino {
+  animation-delay: 0.12s;
+}
+
+@keyframes entraNodo {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+.avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-family: var(--fuente-serif);
+  font-size: 1.05rem;
+  box-shadow:
+    0 0 0 2px rgba(244, 217, 139, 0.35),
+    0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.avatar.cuenta {
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(244, 217, 139, 0.22),
+    rgba(244, 217, 139, 0.05)
+  );
+  color: var(--dorado-claro);
+}
+
+.avatar svg {
+  width: 24px;
+  height: 24px;
+}
+
+.titulo {
+  max-width: 100%;
+  color: var(--texto);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detalle {
+  color: var(--texto-secundario);
+  font-size: 0.62rem;
+  white-space: nowrap;
+}
+
+/* ---------- camino ---------- */
+.camino {
+  position: relative;
+  flex: 1;
+  height: 54px;
+}
+
+.linea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(244, 217, 139, 0.45) 0 6px,
+    transparent 6px 11px
+  );
+  background-size: 22px 2px;
+  animation: avanza 0.9s linear infinite;
+}
+
+@keyframes avanza {
+  to {
+    background-position: 22px 0;
+  }
+}
+
+/* brillo que recorre la línea en reposo */
+.chispa {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--dorado-brillo);
+  box-shadow:
+    0 0 10px var(--dorado),
+    0 0 20px rgba(212, 175, 55, 0.6);
+  animation: recorre 1.8s var(--ease-suave) infinite;
+}
+
+@keyframes recorre {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* monedas que viajan en arco mientras se envía */
+.moneda {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--dorado-claro), var(--dorado-oscuro));
+  color: #1a1206;
+  font-size: 0.62rem;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+  opacity: 0;
+  animation: vuelaMoneda 0.9s var(--ease-suave) infinite;
+  animation-delay: calc(var(--i) * 180ms);
+}
+
+@keyframes vuelaMoneda {
+  0% {
+    left: 0;
+    transform: translateY(0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-22px) scale(1) rotateY(180deg);
+  }
+  100% {
+    left: 100%;
+    transform: translateY(0) scale(0.4) rotateY(360deg);
+    opacity: 0;
+  }
+}
+
+/* al enviar, el destino "late" al recibir cada moneda */
+:host(.enviando) .destino .avatar {
+  animation: recibe 0.9s ease-in-out infinite;
+}
+
+@keyframes recibe {
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(244, 217, 139, 0.55),
+      0 0 26px rgba(212, 175, 55, 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linea,
+  .chispa,
+  .moneda,
+  .nodo,
+  :host(.enviando) .destino .avatar {
+    animation: none;
+  }
+}

@@ -1,0 +1,130 @@
+/* ---- divisiones suaves, sin marcos ni líneas duras ---- */
+.soft-divider-v,
+.soft-divider-h {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(10px);
+}
+
+.soft-divider-v {
+  left: 50%;
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(244, 217, 139, 0.1) 40%,
+    rgba(244, 217, 139, 0.1) 60%,
+    transparent 100%
+  );
+}
+
+.soft-divider-h {
+  top: 50%;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(244, 217, 139, 0.08) 40%,
+    rgba(244, 217, 139, 0.08) 60%,
+    transparent 100%
+  );
+}
+
+.cajero-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}
+
+.service-title {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(244, 217, 139, 0.12);
+  animation: entraPaso 0.6s var(--ease-premium) backwards;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 9rem;
+  row-gap: 4rem;
+  width: min(920px, 100%);
+}
+
+/* ---- retiro rápido ---- */
+.retiro-rapido {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 1.4rem 0.7rem 0.7rem;
+  border: 1px solid rgba(244, 217, 139, 0.16);
+  border-radius: 50px;
+  background: rgba(244, 217, 139, 0.035);
+  color: var(--texto);
+  cursor: pointer;
+  animation: entraPaso 0.6s var(--ease-premium) 0.4s backwards;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.retiro-rapido:hover:not(:disabled) {
+  border-color: var(--dorado-claro);
+  box-shadow: var(--glow-caja);
+  transform: translateY(-2px);
+}
+
+.retiro-rapido:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.rayo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dorado-claro), var(--dorado-oscuro));
+  color: #0a0602;
+}
+
+.rayo svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rr-texto {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+.rr-monto {
+  color: var(--dorado-claro);
+  font-family: var(--fuente-serif);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 720px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    row-gap: 2.4rem;
+  }
+  .soft-divider-v {
+    display: none;
+  }
+}

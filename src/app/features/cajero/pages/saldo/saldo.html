@@ -1,0 +1,105 @@
+<div class="paso">
+  <gm-pantalla-header eyebrow="Consulta" titulo="Tu saldo" (volver)="alMenu()" />
+
+  <div class="contenido" [class.con-recibo]="imprimiendo()">
+    <div class="columna escalonado">
+      <!-- ===== tarjeta principal ===== -->
+      <section class="tarjeta-saldo" style="--i: 1">
+        <span class="brillo" aria-hidden="true"></span>
+        <div class="fila-top">
+          <span class="etiqueta">Saldo disponible</span>
+          <button
+            type="button"
+            class="ojo"
+            [attr.aria-label]="visible() ? 'Ocultar saldo' : 'Mostrar saldo'"
+            (click)="alternarVisible()"
+          >
+            @if (visible()) {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                <circle cx="12" cy="12" r="2.6" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path
+                  d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.3 4.1M6.1 6.1A17 17 0 002 12s3.6 7 10 7a9.6 9.6 0 004.2-.9"
+                />
+                <path d="M9.9 9.9a3 3 0 004.2 4.2" />
+              </svg>
+            }
+          </button>
+        </div>
+
+        @if (visible()) {
+          <span
+            class="monto revela"
+            [gmCountUp]="cuenta.saldo()"
+            [desde]="0"
+            [duracion]="1100"
+          ></span>
+        } @else {
+          <span class="monto oculto">$ ••• •••</span>
+        }
+        <span class="cuenta">Cuenta de ahorros {{ numeroCuenta }}</span>
+      </section>
+
+      <!-- ===== desglose ===== -->
+      <div class="mini-tarjetas" style="--i: 2">
+        <div class="mini">
+          <span>Principal</span>
+          <strong>{{ visible() ? (cuenta.saldo() | cop) : '••••' }}</strong>
+        </div>
+        <div class="mini">
+          <span>Ahorros</span>
+          <strong>{{ visible() ? (cuenta.saldoAhorros() | cop) : '••••' }}</strong>
+        </div>
+        <div class="mini">
+          <span>Total</span>
+          <strong>{{ visible() ? (cuenta.saldoTotal() | cop) : '••••' }}</strong>
+        </div>
+      </div>
+
+      <!-- ===== flujo del mes ===== -->
+      <section class="flujo" style="--i: 3">
+        <p class="section-titulo">Este mes</p>
+        <div class="barra-fila">
+          <span class="barra-nombre">Entradas</span>
+          <div class="barra">
+            <span class="relleno entrada" [style.width.%]="flujo().anchoEntradas"></span>
+          </div>
+          <span class="barra-valor entrada">{{ flujo().entradas | cop }}</span>
+        </div>
+        <div class="barra-fila">
+          <span class="barra-nombre">Salidas</span>
+          <div class="barra">
+            <span class="relleno salida" [style.width.%]="flujo().anchoSalidas"></span>
+          </div>
+          <span class="barra-valor salida">{{ flujo().salidas | cop }}</span>
+        </div>
+      </section>
+
+      <div class="acciones" style="--i: 4">
+        <button
+          type="button"
+          class="btn-linea"
+          [disabled]="imprimiendo()"
+          (click)="imprimiendo.set(true)"
+        >
+          Imprimir saldo
+        </button>
+        <button type="button" class="btn-oro" (click)="alMenu()">Otra operación</button>
+      </div>
+    </div>
+
+    @if (imprimiendo()) {
+      <gm-recibo
+        class="recibo"
+        titulo="Consulta de saldo"
+        [monto]="cuenta.saldo()"
+        [saldo]="cuenta.saldoTotal()"
+        [referencia]="referencia"
+        [filas]="[{ etiqueta: 'Ahorros', valor: (cuenta.saldoAhorros() | cop) }]"
+      />
+    }
+  </div>
+</div>

@@ -1,0 +1,278 @@
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5rem;
+  width: min(860px, 100%);
+}
+
+/* colores de cada denominación (los mismos del dispensador) */
+.d100000 {
+  background: linear-gradient(135deg, #f4d98b, #d4af37 55%, #a8852a);
+}
+.d50000 {
+  background: linear-gradient(135deg, #efe3c4, #cdb88a 55%, #a3906a);
+}
+.d20000 {
+  background: linear-gradient(135deg, #e7b98a, #c48a52 55%, #8f5f33);
+}
+.d10000 {
+  background: linear-gradient(135deg, #e9e7e2, #bdb9b0 55%, #8e8a82);
+}
+
+/* ---------- depositario ---------- */
+.depositario {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ranura {
+  position: relative;
+  z-index: 2;
+  width: 300px;
+  height: 24px;
+  border-radius: 14px;
+  background: linear-gradient(to bottom, #000, #1d170d);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(244, 217, 139, 0.14);
+}
+
+.luz {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--dorado-claro);
+  opacity: 0.3;
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.luz.activa {
+  opacity: 1;
+  box-shadow:
+    0 0 12px var(--dorado),
+    0 0 24px rgba(212, 175, 55, 0.7);
+}
+
+/* zona bajo la ranura donde aparece el billete antes de ser "tragado" */
+.entrada {
+  position: relative;
+  width: 260px;
+  height: 120px;
+  margin-top: -1rem;
+  /* recorta el billete justo en la ranura para que parezca que entra */
+  overflow: hidden;
+}
+
+.billete-vuela {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: rgba(20, 14, 4, 0.75);
+  font-family: var(--fuente-serif);
+  font-size: 1.3rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transform-origin: top center;
+  animation: tragado 0.7s var(--ease-suave) forwards;
+}
+
+@keyframes tragado {
+  0% {
+    transform: translateY(40px) scale(0.9);
+    opacity: 0;
+  }
+  25% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-125px);
+    opacity: 0.6;
+  }
+}
+
+.contador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.contador-total,
+.total-contando {
+  color: var(--dorado-claro);
+  font-family: var(--fuente-serif);
+  font-size: 2.6rem;
+  text-shadow: var(--glow-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.contador-billetes {
+  color: var(--texto-secundario);
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ---------- billetes para insertar ---------- */
+.fajos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+}
+
+.fajo {
+  position: relative;
+  height: 96px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: rgba(20, 14, 4, 0.8);
+  font-family: var(--fuente-serif);
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.3s var(--ease-rebote),
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+.fajo:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(212, 175, 55, 0.3);
+}
+
+.fajo:active {
+  transform: translateY(-10px) scale(0.96);
+  filter: brightness(1.15);
+}
+
+.fajo-mas {
+  font-family: var(--fuente-sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.fajo-valor {
+  align-self: flex-end;
+  font-size: 1.2rem;
+}
+
+.fajo-marca {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.4rem;
+  font-size: 2.2rem;
+  font-style: italic;
+  opacity: 0.16;
+}
+
+/* ---------- máquina contadora ---------- */
+.contadora {
+  position: relative;
+  width: 240px;
+  height: 150px;
+  margin-bottom: 1rem;
+  perspective: 600px;
+}
+
+.hoja {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f4d98b, #d4af37 55%, #a8852a);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transform-origin: bottom center;
+  animation: hojea 0.42s linear infinite;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+@keyframes hojea {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(-95deg);
+    opacity: 0;
+  }
+}
+
+/* ---------- listo (igual que en retiro) ---------- */
+.paso.listo {
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6rem;
+}
+
+.listo-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 2rem;
+}
+
+.listo-titulo {
+  margin: 0.6rem 0 0;
+  color: var(--texto);
+  font-family: var(--fuente-serif);
+  font-weight: 400;
+  font-size: 1.8rem;
+}
+
+.listo-monto {
+  margin: 0 0 0.8rem;
+  color: var(--dorado-claro);
+  font-family: var(--fuente-serif);
+  font-size: 2.6rem;
+  text-shadow: var(--glow-texto);
+}
+
+.btn-linea:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .dos-columnas {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .paso.listo {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .billete-vuela,
+  .hoja {
+    animation: none;
+  }
+}

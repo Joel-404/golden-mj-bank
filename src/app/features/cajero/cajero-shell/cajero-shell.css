@@ -1,0 +1,314 @@
+:host {
+  display: block;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 900px 700px at 50% 42%,
+      rgba(255, 236, 180, 0.09) 0%,
+      rgba(255, 236, 180, 0.03) 32%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 1500px 1050px at 50% 50%,
+      #14100a 0%,
+      var(--negro) 55%,
+      var(--negro-profundo) 100%
+    );
+  font-family: var(--fuente-sans);
+}
+
+/* ---------- barra superior ---------- */
+.barra {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.8rem 2.5rem 0;
+}
+
+.brand-mini {
+  color: var(--dorado-claro);
+  font-family: var(--fuente-serif);
+  font-size: 1.05rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow:
+    0 0 14px rgba(244, 217, 139, 0.5),
+    0 0 34px rgba(212, 175, 55, 0.22);
+}
+
+.sesion {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.saludo {
+  color: var(--texto-secundario);
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+}
+
+.saludo b {
+  color: var(--texto);
+  font-weight: 500;
+}
+
+.btn-finalizar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(244, 217, 139, 0.2);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--texto);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-finalizar svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-finalizar:hover {
+  border-color: var(--dorado-claro);
+  color: var(--dorado-brillo);
+  box-shadow: var(--glow-caja);
+}
+
+/* ---------- contenido ---------- */
+.contenido {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 2.5rem;
+}
+
+.pie {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0 1.4rem;
+  color: rgba(242, 234, 216, 0.28);
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.pie svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- aviso de inactividad ---------- */
+.modal-fondo,
+.cierre {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 2, 1, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 2.4rem 3rem;
+  border-radius: 26px;
+  background: var(--superficie);
+  box-shadow:
+    0 0 0 1px rgba(244, 217, 139, 0.12),
+    0 30px 70px rgba(0, 0, 0, 0.7);
+  text-align: center;
+  animation: entraModal 0.45s var(--ease-rebote) both;
+}
+
+.modal h2,
+.cierre h2 {
+  margin: 0.4rem 0 0;
+  color: var(--dorado-claro);
+  font-family: var(--fuente-serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+.modal p,
+.cierre p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+.btn-continuar {
+  margin-top: 0.8rem;
+  padding: 0.9rem 2rem;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--dorado-claro), var(--dorado) 55%, var(--dorado-oscuro));
+  color: #0a0602;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@keyframes entraModal {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+}
+
+/* clases que usan animate.enter / animate.leave */
+.aparece {
+  animation: fundeEntra 0.3s ease both;
+}
+
+.desaparece {
+  animation: fundeSale 0.25s ease forwards;
+}
+
+@keyframes fundeEntra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fundeSale {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- cierre: la tarjeta sale de la ranura ---------- */
+.cierre {
+  z-index: 30;
+  gap: 0.8rem;
+  background: rgba(3, 2, 1, 0.94);
+}
+
+.ranura-tarjeta {
+  position: relative;
+  width: 300px;
+  height: 190px;
+  margin-bottom: 1.4rem;
+  overflow: hidden;
+  border-bottom: 10px solid #14100a;
+  box-shadow:
+    0 1px 0 rgba(244, 217, 139, 0.25),
+    0 14px 30px rgba(212, 175, 55, 0.12);
+}
+
+.tarjeta {
+  position: absolute;
+  left: 25px;
+  bottom: 0;
+  width: 250px;
+  height: 158px;
+  padding: 1.1rem 1.3rem;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #f4d98b, #d4af37 50%, #8a6a1f);
+  color: #1a1206;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.5),
+    0 10px 24px rgba(0, 0, 0, 0.5);
+  transform: translateY(105%);
+  animation:
+    tarjetaSale 1.1s var(--ease-premium) 0.3s forwards,
+    tarjetaBrilla 1.4s ease-in-out 1.5s infinite;
+}
+
+.chip {
+  width: 38px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #fff6da, #c9a24a);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta-marca {
+  font-family: var(--fuente-serif);
+  font-size: 1rem;
+  letter-spacing: 4px;
+}
+
+.tarjeta-num {
+  font-family: monospace;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+
+@keyframes tarjetaSale {
+  to {
+    transform: translateY(18%);
+  }
+}
+
+@keyframes tarjetaBrilla {
+  50% {
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.5),
+      0 0 34px rgba(212, 175, 55, 0.55);
+  }
+}
+
+@media (max-width: 720px) {
+  .barra {
+    padding: 1.4rem 1rem 0;
+  }
+  .saludo {
+    display: none;
+  }
+  .contenido {
+    padding: 2rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta {
+    animation: none;
+    transform: translateY(18%);
+  }
+  .modal,
+  .aparece,
+  .desaparece {
+    animation: none;
+  }
+}

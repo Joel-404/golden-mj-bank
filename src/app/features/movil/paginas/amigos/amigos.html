@@ -1,0 +1,75 @@
+<!-- ===== encabezado ===== -->
+<header class="encabezado">
+  <div>
+    <p class="section-label">Amigos</p>
+    <h2 class="titulo">Envía al instante</h2>
+  </div>
+  <span class="contador">{{ perfil.amigos().length }}</span>
+</header>
+
+<label class="buscador">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M20 20l-4-4" />
+  </svg>
+  <input
+    type="search"
+    placeholder="Buscar amigo"
+    [value]="busqueda()"
+    (input)="busqueda.set($any($event.target).value)"
+  />
+</label>
+
+<!-- ===== recientes ===== -->
+@if (!busqueda()) {
+  <p class="subtitulo">Recientes</p>
+  <div class="recientes sin-scrollbar">
+    @for (a of recientes(); track a.ultimosDigitosId; let i = $index) {
+      <button
+        class="reciente"
+        type="button"
+        [style.--i]="i"
+        (click)="enviar(a)"
+        [attr.aria-label]="'Enviar a ' + a.nombre"
+      >
+        <span class="anillo" gmPresion="circulo" [style.--color]="colorRango(a)">
+          <span class="avatar grande" [style.background]="a.colorFondo">{{ a.iniciales }}</span>
+        </span>
+        <span class="reciente-nombre">{{ a.nombre }}</span>
+      </button>
+    }
+  </div>
+}
+
+<!-- ===== todos ===== -->
+<p class="subtitulo">{{ busqueda() ? 'Resultados' : 'Todos' }}</p>
+<div class="lista">
+  @for (a of filtrados(); track a.ultimosDigitosId; let i = $index) {
+    <button class="amigo" type="button" gmPresion [style.--i]="i" (click)="enviar(a)">
+      <span class="avatar" [style.background]="a.colorFondo" [style.--color]="colorRango(a)">{{
+        a.iniciales
+      }}</span>
+      <span class="info">
+        <span class="nombre">{{ a.nombre }}</span>
+        <span class="meta">
+          <i class="punto" [style.background]="colorRango(a)"></i>{{ a.rango }}
+        </span>
+      </span>
+      <span class="enviar">
+        Enviar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h13M13 6l6 6-6 6" />
+        </svg>
+      </span>
+    </button>
+  } @empty {
+    <p class="vacio">Nadie se llama "{{ busqueda() }}" en tus amigos</p>
+  }
+</div>
+
+<button class="amigo-add-btn" type="button" gmPresion (click)="ui.proximamente('Agregar amigo')">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+  <span>Agregar amigo</span>
+</button>

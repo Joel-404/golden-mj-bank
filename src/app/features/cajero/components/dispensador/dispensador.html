@@ -1,0 +1,34 @@
+<div class="dispensador" [class.retirando]="retirando()">
+  <div class="ranura" [class.activa]="!listo()">
+    <span class="led"></span>
+  </div>
+
+  <div class="salida">
+    @for (b of visibles(); track $index) {
+      <div
+        class="billete"
+        [class]="'d' + b"
+        [style.--i]="$index"
+        [style.--rot]="rotacion($index)"
+        [style.--y]="$index * 3 + 'px'"
+      >
+        <span class="esquina">{{ b | cop }}</span>
+        <span class="marca">MJ</span>
+        <span class="valor">{{ b | cop }}</span>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="info" aria-live="polite">
+  @if (!listo()) {
+    <p class="estado">
+      Contando billetes <b>{{ entregados() }}</b> de {{ billetes().length }}
+    </p>
+  } @else {
+    <p class="estado listo">Retira tu dinero · {{ total() | cop }}</p>
+    <button type="button" class="btn-tomar" (click)="tomar()" [disabled]="retirando()">
+      Ya tomé mi dinero
+    </button>
+  }
+</div>

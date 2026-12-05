@@ -1,0 +1,40 @@
+/*
+ * Tokens de diseño de Golden MJ.
+ * Una sola fuente de verdad para colores, fuentes y curvas de animación:
+ * antes cada componente redefinía estas variables en su propio :host.
+ */
+:root {
+  /* Fondos */
+  --negro: #050403;
+  --negro-profundo: #000000;
+  --superficie: #0a0805;
+
+  /* Dorados */
+  --dorado-claro: #f4d98b;
+  --dorado: #d4af37;
+  --dorado-oscuro: #8a6a1f;
+  --dorado-brillo: #fff6da;
+
+  /* Texto */
+  --texto: #f2ead8;
+  --texto-secundario: rgba(242, 234, 216, 0.5);
+  --gris-apagado: rgba(242, 234, 216, 0.32);
+
+  /* Estados de transacción */
+  --verde-entrada: #bfe3b0;
+  --rojo-salida: #e3b0ac;
+  --rojo-error: #ee9a8f;
+
+  /* Tipografía */
+  --fuente-serif: 'Georgia', 'Iowan Old Style', serif;
+  --fuente-sans: 'Helvetica Neue', Arial, sans-serif;
+
+  /* Curvas de animación */
+  --ease-premium: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-suave: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Brillos reutilizables */
+  --glow-texto: 0 0 18px rgba(244, 217, 139, 0.45), 0 0 44px rgba(212, 175, 55, 0.2);
+  --glow-caja: 0 0 20px rgba(212, 175, 55, 0.25);
+}

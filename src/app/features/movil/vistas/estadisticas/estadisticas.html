@@ -1,0 +1,60 @@
+<div class="estadisticas-view sin-scrollbar">
+  <h2 class="expand-titulo">Estadísticas</h2>
+
+  <div class="periodo-selector sin-scrollbar">
+    @for (p of periodos; track p.id) {
+      <button type="button" [class.active]="periodo() === p.id" (click)="periodo.set(p.id)">
+        {{ p.texto }}
+      </button>
+    }
+  </div>
+
+  <section class="estadistica-card">
+    <span class="estadistica-label">Tus gastos</span>
+    <div class="grafica-lineas">
+      <svg class="grafica-lineas-svg" viewBox="0 0 280 110" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="estadisticas-area" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4d98b" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#f4d98b" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <line class="grafica-linea-base" x1="0" y1="106" x2="280" y2="106" />
+        <polygon class="area-actual" [attr.points]="areaActual()" fill="url(#estadisticas-area)" />
+        <polyline class="linea-anterior" [attr.points]="puntosAnterior()" fill="none" />
+        <polyline
+          #lineaActual
+          class="linea-actual"
+          pathLength="1"
+          [attr.points]="puntosActual()"
+          fill="none"
+        />
+      </svg>
+      <div class="grafica-leyenda">
+        <span class="leyenda-item"
+          ><i class="leyenda-linea leyenda-actual"></i>Periodo actual ·
+          {{ gastoActual() | cop }}</span
+        >
+        <span class="leyenda-item"
+          ><i class="leyenda-linea leyenda-anterior"></i>Periodo anterior ·
+          {{ gastoAnterior() | cop }}</span
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="estadistica-card">
+    <div class="mercado-titulo">
+      <span class="estadistica-label">Mercado · base USD</span>
+      <small>{{ mercado.estado() }}</small>
+    </div>
+    @for (moneda of mercado.monedas(); track moneda.codigo) {
+      <div class="moneda-fila">
+        <span
+          ><b>{{ moneda.codigo }}</b> {{ moneda.nombre }}</span
+        >
+        <strong>{{ moneda.valor | number: '1.2-2' }}</strong>
+      </div>
+    }
+  </section>
+</div>

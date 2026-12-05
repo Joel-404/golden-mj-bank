@@ -1,0 +1,227 @@
+:host {
+  --dot: 16px;
+  --gap: 22px;
+  display: block;
+  position: relative;
+}
+
+:host(.variante-solido) {
+  --dot: 14px;
+  --gap: 14px;
+}
+
+.pin-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+  height: 60px;
+  cursor: text;
+}
+
+/* ---------- puntos ---------- */
+.pin-dot {
+  position: relative;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  border: 1.5px solid rgba(244, 217, 139, 0.3);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.5s ease;
+}
+
+.pin-dot::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--dorado);
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-rebote);
+}
+
+.pin-dot.filled {
+  border-color: rgba(244, 217, 139, 0.85);
+  box-shadow:
+    0 0 10px rgba(212, 175, 55, 0.75),
+    0 0 22px rgba(212, 175, 55, 0.35);
+}
+
+.pin-dot.filled::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* variante sólida (cartera / cajero) */
+:host(.variante-solido) .pin-dot {
+  border: 0;
+  background: rgba(244, 217, 139, 0.22);
+}
+
+:host(.variante-solido) .pin-dot::after {
+  inset: 0;
+}
+
+:host(.variante-solido) .pin-dot.filled {
+  box-shadow:
+    0 0 12px rgba(212, 175, 55, 0.8),
+    0 0 24px rgba(212, 175, 55, 0.35);
+}
+
+/* ---------- error: temblor + rojo, como el iPhone ---------- */
+.pin-stage.error {
+  animation: pinTiembla 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.pin-stage.error .pin-dot {
+  border-color: var(--rojo-error);
+  box-shadow: 0 0 12px rgba(238, 154, 143, 0.6);
+}
+
+.pin-stage.error .pin-dot::after {
+  background: var(--rojo-error);
+}
+
+@keyframes pinTiembla {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-8px);
+  }
+  40%,
+  60% {
+    transform: translateX(8px);
+  }
+}
+
+/* ---------- éxito: cada punto gira como hélice y es absorbido al centro ---------- */
+.pin-stage.exito .pin-dot {
+  --d1: calc(var(--dot) * 1.5 + var(--gap) * 1.5);
+  --d2: calc(var(--dot) * 0.5 + var(--gap) * 0.5);
+  border-color: var(--dorado-claro);
+}
+
+.pin-stage.exito .pin-dot-1 {
+  animation: absorbe1 0.9s cubic-bezier(0.55, 0, 0.35, 1) forwards;
+}
+.pin-stage.exito .pin-dot-2 {
+  animation: absorbe2 0.9s cubic-bezier(0.55, 0, 0.35, 1) forwards;
+}
+.pin-stage.exito .pin-dot-3 {
+  animation: absorbe3 0.9s cubic-bezier(0.55, 0, 0.35, 1) forwards;
+}
+.pin-stage.exito .pin-dot-4 {
+  animation: absorbe4 0.9s cubic-bezier(0.55, 0, 0.35, 1) forwards;
+}
+
+@keyframes absorbe1 {
+  35% {
+    transform: translate(calc(var(--d1) * 0.33), -18px) rotate(120deg) scale(1.1);
+  }
+  70% {
+    transform: translate(calc(var(--d1) * 0.7), -4px) rotate(300deg) scale(0.85);
+  }
+  100% {
+    transform: translate(var(--d1), 0) rotate(520deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes absorbe2 {
+  35% {
+    transform: translate(calc(var(--d2) * 0.4), 14px) rotate(-110deg) scale(1.1);
+  }
+  70% {
+    transform: translate(calc(var(--d2) * 0.75), 3px) rotate(-260deg) scale(0.85);
+  }
+  100% {
+    transform: translate(var(--d2), 0) rotate(-480deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes absorbe3 {
+  35% {
+    transform: translate(calc(var(--d2) * -0.4), -14px) rotate(110deg) scale(1.1);
+  }
+  70% {
+    transform: translate(calc(var(--d2) * -0.75), -3px) rotate(260deg) scale(0.85);
+  }
+  100% {
+    transform: translate(calc(var(--d2) * -1), 0) rotate(480deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes absorbe4 {
+  35% {
+    transform: translate(calc(var(--d1) * -0.33), 18px) rotate(-120deg) scale(1.1);
+  }
+  70% {
+    transform: translate(calc(var(--d1) * -0.7), 4px) rotate(-300deg) scale(0.85);
+  }
+  100% {
+    transform: translate(calc(var(--d1) * -1), 0) rotate(-520deg) scale(0);
+    opacity: 0;
+  }
+}
+
+.pin-check {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38px;
+  height: 38px;
+  color: var(--dorado-claro);
+  opacity: 0;
+  animation: checkAparece 0.5s var(--ease-rebote) 0.85s forwards;
+}
+
+@keyframes checkAparece {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(-25deg);
+    opacity: 0;
+  }
+  55% {
+    transform: translate(-50%, -50%) scale(1.3) rotate(5deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 26px rgba(212, 175, 55, 0.9));
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(212, 175, 55, 0.6));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-dot,
+  .pin-dot::after {
+    transition: none;
+  }
+  .pin-stage.error,
+  .pin-stage.exito .pin-dot {
+    animation: none;
+  }
+  .pin-stage.exito .pin-dot {
+    opacity: 0;
+  }
+  .pin-check {
+    animation: none;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}

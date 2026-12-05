@@ -1,0 +1,194 @@
+:host {
+  --texto-secundario: rgba(242, 234, 216, 0.45);
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  font-family: var(--fuente-serif);
+}
+
+:host(.compacto) {
+  max-width: 270px;
+}
+
+.login-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+:host(.compacto) .login-wrapper {
+  padding: 1.5rem;
+}
+
+/* entrada escalonada de cada elemento */
+.login-wrapper > * {
+  animation: subeSuave 0.8s var(--ease-premium) backwards;
+}
+.login-wrapper > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.login-wrapper > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.login-wrapper > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.login-wrapper > :nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+@keyframes subeSuave {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(3px);
+  }
+}
+
+.brand-title {
+  color: var(--dorado-claro);
+  font-size: 2.3rem;
+  font-weight: 400;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  margin: 0 0 0.35rem;
+  text-shadow:
+    0 0 18px rgba(244, 217, 139, 0.55),
+    0 0 46px rgba(212, 175, 55, 0.25);
+}
+
+:host(.compacto) .brand-title {
+  font-size: 1.9rem;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  color: var(--texto-secundario);
+  font-family: var(--fuente-sans);
+  font-size: 0.68rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0 0 3.2rem;
+}
+
+:host(.compacto) .subtitle {
+  font-size: 0.62rem;
+  letter-spacing: 3.5px;
+  margin-bottom: 2.6rem;
+}
+
+/* ---- input usuario: solo línea inferior ---- */
+.input-group {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.55rem 0.2rem;
+  border: none;
+  border-bottom: 1px solid rgba(244, 217, 139, 0.18);
+  background: transparent;
+  color: var(--texto);
+  font-family: var(--fuente-sans);
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 2px;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.input-group input::placeholder {
+  color: rgba(242, 234, 216, 0.22);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-bottom-color: var(--dorado);
+  box-shadow: 0 8px 16px -12px rgba(212, 175, 55, 0.7);
+}
+
+.pin-group {
+  margin-bottom: 2.2rem;
+}
+
+/* ---- botón ---- */
+.btn-golden {
+  position: relative;
+  width: 100%;
+  padding: 0.95rem;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--dorado-claro) 0%,
+    var(--dorado) 55%,
+    var(--dorado-oscuro) 100%
+  );
+  color: #0a0602;
+  font-family: var(--fuente-sans);
+  font-weight: 600;
+  font-size: 0.82rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.22);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
+}
+
+.btn-golden:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.4);
+  filter: brightness(1.05);
+}
+
+.btn-golden:disabled {
+  background: transparent;
+  border: 1px solid rgba(244, 217, 139, 0.12);
+  color: rgba(242, 234, 216, 0.2);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* brillo que recorre el botón al entrar */
+.btn-golden.cargando::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: barrido 0.9s ease-in-out infinite;
+}
+
+@keyframes barrido {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-wrapper > *,
+  .btn-golden.cargando::after {
+    animation: none;
+  }
+  .btn-golden {
+    transition: none;
+  }
+}

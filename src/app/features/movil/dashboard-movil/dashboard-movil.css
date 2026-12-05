@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--fuente-sans);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background:
+    radial-gradient(
+      ellipse 700px 500px at 50% 8%,
+      rgba(255, 236, 180, 0.09) 0%,
+      rgba(255, 236, 180, 0.03) 35%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 900px 1400px at 50% 40%,
+      #14100a 0%,
+      var(--negro) 55%,
+      var(--negro-profundo) 100%
+    );
+  padding: 3.4rem 1.2rem 5.4rem;
+}
+
+/* ---------- ícono de perfil global ---------- */
+.avatar-btn {
+  position: absolute;
+  z-index: 4;
+  top: 3.2rem;
+  left: 1.2rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.4px solid rgba(244, 217, 139, 0.35);
+  background: rgba(244, 217, 139, 0.04);
+  color: var(--dorado-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.18);
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.avatar-btn:hover {
+  border-color: var(--dorado-claro);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+}
+
+.avatar-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- carrusel de páginas ---------- */
+.pages-viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 1;
+  /* con overflow: clip hace falta min-height: 0 para que no crezca con su contenido */
+  min-height: 0;
+  overflow: clip;
+}
+
+.pages-track {
+  display: flex;
+  width: 300%;
+  height: 100%;
+  transition: transform 0.45s var(--ease-suave);
+}
+
+/* se aplica a los hosts <gm-pagina-*> */
+.page {
+  flex: 0 0 calc(100% / 3);
+  width: calc(100% / 3);
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pages-track,
+  .avatar-btn {
+    transition: none;
+  }
+}

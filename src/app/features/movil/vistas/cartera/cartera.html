@@ -1,0 +1,105 @@
+<div class="cartera-snap-track sin-scrollbar">
+  @for (card of perfil.tarjetas(); track card.id) {
+    <div class="cartera-slide">
+      <!-- la tarjeta gira en 3D al revelar su información -->
+      <div
+        class="cartera-view-item"
+        [class.revelada]="esVisible(card.id)"
+        [style.background]="card.colorFondo"
+      >
+        <div class="cartera-view-top">
+          <div class="tarjeta-logo">
+            @if (card.tipo === 'golden') {
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polygon points="12,2 20,9 12,22 4,9" fill="rgba(255,255,255,0.2)" />
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="8" cy="12" r="6" fill="rgba(255,255,255,0.8)" />
+                <circle cx="16" cy="12" r="6" fill="rgba(255,255,255,0.4)" />
+              </svg>
+            }
+          </div>
+          @if (!esVisible(card.id)) {
+            <span class="cartera-view-tipo">{{ card.tipo }}</span>
+          }
+        </div>
+
+        @if (!esVisible(card.id)) {
+          <div class="cartera-view-numero">•••• •••• •••• {{ card.ultimosDigitos }}</div>
+          <div class="cartera-view-nombre">{{ card.nombreTarjeta }}</div>
+        } @else {
+          <div class="cartera-view-numero">{{ card.numeroCompleto }}</div>
+          <div class="cartera-info-fila">
+            <div class="cartera-info-campo">
+              <span class="cartera-info-label">Titular</span>
+              <span class="cartera-info-valor">{{ card.titular }}</span>
+            </div>
+            <div class="cartera-info-campo chica">
+              <span class="cartera-info-label">Vence</span>
+              <span class="cartera-info-valor">{{ card.fechaCaducidad }}</span>
+            </div>
+            <div class="cartera-info-campo chica">
+              <span class="cartera-info-label">CVC</span>
+              <span class="cartera-info-valor">{{ card.cvc }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (!esVisible(card.id)) {
+        <button class="cartera-ver-info-btn" type="button" (click)="pedirPin(card.id)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+            <circle cx="12" cy="12" r="2.6" />
+          </svg>
+          <span>Ver información</span>
+        </button>
+      } @else {
+        <button class="cartera-ver-info-btn ocultar" type="button" (click)="ocultar(card.id)">
+          <span>Ocultar información</span>
+        </button>
+      }
+    </div>
+  }
+
+  <!-- último slide: agregar tarjeta -->
+  <div class="cartera-slide">
+    <button class="cartera-add-slide" type="button" (click)="ui.proximamente('Agregar tarjeta')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+      <span>Agregar nueva tarjeta</span>
+    </button>
+  </div>
+</div>
+
+<div class="swipe-indicator">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M15 18l-6-6 6-6M9 18l-6-6 6-6" opacity="0.3" />
+    <path d="M21 12H3" opacity="0.3" />
+  </svg>
+  <span>Desliza para ver más</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M9 18l6-6-6-6M15 18l6-6-6-6" opacity="0.3" />
+    <path d="M3 12h18" opacity="0.3" />
+  </svg>
+</div>
+
+<!-- ===== PIN antes de mostrar la información ===== -->
+@if (pidiendoPin()) {
+  <div class="cartera-pin-overlay" animate.enter="aparece" animate.leave="desaparece">
+    <div class="cartera-pin-backdrop" (click)="cerrarPin()"></div>
+    <div class="cartera-pin-panel">
+      <p class="cartera-pin-titulo">Confirma tu PIN para ver la información</p>
+      <gm-pin-dots
+        variante="solido"
+        [autoEnfocar]="true"
+        [(valor)]="pin"
+        [estado]="estadoPin()"
+        (completado)="verificar($event)"
+      />
+      <p class="cartera-pin-error">{{ estadoPin() === 'error' ? 'PIN incorrecto' : '' }}</p>
+    </div>
+  </div>
+}

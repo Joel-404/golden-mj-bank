@@ -1,0 +1,33 @@
+<!-- divisiones suaves, sin líneas duras -->
+<div class="soft-divider-v" aria-hidden="true"></div>
+<div class="soft-divider-h" aria-hidden="true"></div>
+
+<div class="cajero-wrapper">
+  <p class="service-title">Elige un servicio</p>
+
+  <div class="services-grid escalonado">
+    @for (s of servicios; track s.id; let i = $index) {
+      <gm-boton-lateral
+        [lado]="s.lado"
+        [class.derecha]="s.lado === 'der'"
+        [style.--i]="i + 1"
+        (presionar)="ir(s.id)"
+      >
+        {{ s.texto }}
+      </gm-boton-lateral>
+    }
+  </div>
+
+  <button
+    type="button"
+    class="retiro-rapido"
+    [disabled]="cuenta.saldo() < retiroRapido"
+    (click)="retirarRapido()"
+  >
+    <span class="rayo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" /></svg>
+    </span>
+    <span class="rr-texto">Retiro rápido</span>
+    <span class="rr-monto">{{ retiroRapido | cop }}</span>
+  </button>
+</div>

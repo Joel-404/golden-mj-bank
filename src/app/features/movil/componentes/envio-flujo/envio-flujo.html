@@ -1,0 +1,225 @@
+@if (ui.envio()) {
+  <div
+    class="overlay"
+    role="dialog"
+    [attr.aria-label]="titulo()"
+    animate.enter="entra"
+    animate.leave="sale"
+  >
+    <!-- ===== encabezado ===== -->
+    <header class="cabecera">
+      @if (paso() !== 'enviando' && paso() !== 'listo') {
+        <button
+          class="btn-icono"
+          type="button"
+          gmPresion="circulo"
+          (click)="atras()"
+          [attr.aria-label]="paso() === 'confirmar' ? 'Atrás' : 'Cerrar'"
+        >
+          @if (
+            paso() === 'confirmar' ||
+            (paso() === 'monto' && tipo() === 'amigo' && !ui.envio()?.amigo)
+          ) {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          } @else {
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          }
+        </button>
+      }
+      <span class="cabecera-titulo">{{ titulo() }}</span>
+    </header>
+
+    @switch (paso()) {
+      <!-- ===================== ¿A QUIÉN? ===================== -->
+      @case ('destinatario') {
+        <section class="paso">
+          <h2 class="pregunta">¿A quién le envías?</h2>
+          <label class="buscador">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M20 20l-4-4" />
+            </svg>
+            <input
+              type="search"
+              placeholder="Buscar contacto"
+              [value]="busqueda()"
+              (input)="busqueda.set($any($event.target).value)"
+            />
+          </label>
+          <div class="contactos sin-scrollbar">
+            @for (a of amigosFiltrados(); track a.ultimosDigitosId; let i = $index) {
+              <button
+                class="contacto"
+                type="button"
+                gmPresion
+                [style.--i]="i"
+                (click)="elegirAmigo(a)"
+              >
+                <span class="contacto-avatar" [style.background]="a.colorFondo">{{
+                  a.iniciales
+                }}</span>
+                <span class="contacto-info">
+                  <b>{{ a.nombre }}</b>
+                  <small>ID •••• {{ a.ultimosDigitosId }}</small>
+                </span>
+                <svg
+                  class="chevron"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </button>
+            } @empty {
+              <p class="vacio">No encontramos a "{{ busqueda() }}"</p>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- ===================== ¿CUÁNTO? ===================== -->
+      @case ('monto') {
+        <section class="paso paso-monto">
+          <gm-envio-ruta [origen]="origen()" [destino]="destino()" />
+
+          <div class="monto" [class.error]="error()" [class.vacio]="!monto()">
+            {{ monto() | cop }}
+          </div>
+          <p class="disponible" [class.error]="error()">
+            {{ error() || 'Disponible ' + (disponible() | cop) }}
+          </p>
+
+          <div class="chips">
+            @for (m of montosRapidos; track m) {
+              <button class="chip" type="button" gmPresion (click)="sumar(m)">
+                +{{ m / 1000 }}k
+              </button>
+            }
+            @if (tipo() !== 'amigo') {
+              <button class="chip" type="button" gmPresion (click)="todo()">Todo</button>
+            }
+          </div>
+
+          @if (tipo() === 'amigo') {
+            <div class="chips notas">
+              @for (n of notas; track n) {
+                <button
+                  class="chip nota"
+                  type="button"
+                  gmPresion
+                  [class.activa]="nota() === n"
+                  (click)="alternarNota(n)"
+                >
+                  {{ n }}
+                </button>
+              }
+            </div>
+          }
+
+          <gm-numeric-keypad
+            class="teclado"
+            [escucharTeclado]="true"
+            [confirmarHabilitado]="monto() > 0 && !error()"
+            (digito)="agregarDigito($event)"
+            (borrar)="borrar()"
+            (confirmar)="continuar()"
+          />
+        </section>
+      }
+
+      <!-- ===================== CONFIRMAR ===================== -->
+      @case ('confirmar') {
+        <section class="paso">
+          <gm-envio-ruta [origen]="origen()" [destino]="destino()" />
+          <p class="vas-a">{{ tipo() === 'amigo' ? 'Vas a enviar' : 'Vas a mover' }}</p>
+          <div class="monto grande">{{ monto() | cop }}</div>
+
+          <div class="resumen">
+            <div>
+              <span>Para</span><b>{{ destino().titulo }}</b>
+            </div>
+            @if (nota()) {
+              <div>
+                <span>Motivo</span><b>{{ nota() }}</b>
+              </div>
+            }
+            <div><span>Costo</span><b class="gratis">Gratis</b></div>
+            <div><span>Llega</span><b>Al instante</b></div>
+          </div>
+
+          <gm-deslizar-confirmar
+            class="deslizar"
+            [texto]="tipo() === 'amigo' ? 'Desliza para enviar' : 'Desliza para mover'"
+            (confirmado)="enviar()"
+          />
+        </section>
+      }
+
+      <!-- ===================== ENVIANDO ===================== -->
+      @case ('enviando') {
+        <section class="paso paso-centro">
+          <gm-envio-ruta [origen]="origen()" [destino]="destino()" [enviando]="true" />
+          <p class="estado">
+            {{ tipo() === 'amigo' ? 'Enviando' : 'Moviendo' }} {{ monto() | cop }}…
+          </p>
+        </section>
+      }
+
+      <!-- ===================== LISTO ===================== -->
+      @case ('listo') {
+        <section class="paso paso-centro">
+          <gm-success-check [tamano]="86" />
+          <h2 class="listo-titulo">{{ tipo() === 'amigo' ? '¡Enviado!' : '¡Listo!' }}</h2>
+          <div class="monto">{{ monto() | cop }}</div>
+          <p class="listo-texto">
+            @switch (tipo()) {
+              @case ('amigo') {
+                Le llegó a {{ destino().titulo }}
+              }
+              @case ('a-ahorros') {
+                Ya está en tus ahorros
+              }
+              @default {
+                Ya está en tu saldo principal
+              }
+            }
+          </p>
+
+          @if (movimiento(); as mov) {
+            <div class="resumen comprobante">
+              <div>
+                <span>Referencia</span><b>{{ mov.referencia }}</b>
+              </div>
+              <div>
+                <span>Fecha</span><b>{{ mov.fecha | fechaRelativa }}</b>
+              </div>
+              <div>
+                <span>Saldo principal</span><b>{{ cuenta.saldo() | cop }}</b>
+              </div>
+            </div>
+          }
+
+          <div class="acciones">
+            <button
+              class="btn-linea"
+              type="button"
+              gmPresion
+              (click)="ui.proximamente('Compartir comprobante')"
+            >
+              Compartir
+            </button>
+            <button class="btn-oro" type="button" gmPresion (click)="ui.cerrarEnvio()">
+              Listo
+            </button>
+          </div>
+        </section>
+      }
+    }
+  </div>
+}

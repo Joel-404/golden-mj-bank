@@ -1,0 +1,56 @@
+<svg class="waves-bg" [attr.viewBox]="config().viewBox" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter [attr.id]="id + '-soft'" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur [attr.stdDeviation]="config().blur[0]" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter [attr.id]="id + '-strong'" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur [attr.stdDeviation]="config().blur[1]" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <linearGradient [attr.id]="id + '-gA'" x1="0%" y1="100%" [attr.x2]="config().x2" y2="0%">
+      <stop offset="0%" stop-color="#8a6a1f" stop-opacity="0" />
+      <stop offset="35%" stop-color="#d4af37" stop-opacity="0.55" />
+      <stop offset="60%" stop-color="#f4d98b" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#8a6a1f" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient [attr.id]="id + '-gB'" x1="0%" y1="100%" [attr.x2]="config().x2" y2="0%">
+      <stop offset="0%" stop-color="#8a6a1f" stop-opacity="0" />
+      <stop offset="45%" stop-color="#b8860b" stop-opacity="0.4" />
+      <stop offset="70%" stop-color="#fff6da" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#8a6a1f" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <g class="waves-group">
+    @for (onda of config().ondas; track onda.d) {
+      <path
+        class="wave-path"
+        [attr.d]="onda.d"
+        [attr.stroke]="url(onda.stroke)"
+        [attr.stroke-width]="onda.ancho"
+        [attr.opacity]="onda.opacidad"
+        [attr.filter]="url(onda.filtro)"
+      />
+    }
+
+    <!-- destellos que recorren el camino -->
+    @for (d of config().destellos; track d.camino) {
+      <circle [attr.r]="d.r" [attr.fill]="d.color" [attr.filter]="url(d.filtro)">
+        <animateMotion
+          [attr.dur]="d.dur"
+          [attr.begin]="d.begin"
+          repeatCount="indefinite"
+          [attr.path]="d.camino"
+        />
+      </circle>
+    }
+  </g>
+</svg>

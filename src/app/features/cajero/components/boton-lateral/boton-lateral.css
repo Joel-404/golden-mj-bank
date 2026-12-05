@@ -1,0 +1,122 @@
+:host {
+  display: block;
+}
+
+.service-btn {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.65rem 0.25rem;
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.service-btn.der {
+  flex-direction: row-reverse;
+}
+
+/* línea dorada que se extiende desde el triángulo al pasar el mouse */
+.service-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0.15rem;
+  left: 3rem;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, rgba(244, 217, 139, 0.6), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-premium);
+}
+
+.service-btn.der::after {
+  left: 0;
+  right: 3rem;
+  background: linear-gradient(to left, rgba(244, 217, 139, 0.6), transparent);
+  transform-origin: right;
+}
+
+.service-btn:hover:not(:disabled)::after,
+.service-btn:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.service-btn:hover:not(:disabled) {
+  transform: translateX(4px);
+  filter: brightness(1.15);
+}
+
+.service-btn.der:hover:not(:disabled) {
+  transform: translateX(-4px);
+}
+
+.service-btn:active:not(:disabled) .tri {
+  transform: scale(0.85);
+}
+
+.service-btn.der:active:not(:disabled) .tri {
+  transform: scaleX(-0.85) scaleY(0.85);
+}
+
+.service-btn:focus-visible {
+  outline: none;
+}
+
+.service-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.label {
+  color: var(--texto);
+  font-family: var(--fuente-sans);
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition:
+    text-shadow 0.35s ease,
+    color 0.35s ease;
+}
+
+.service-btn:hover:not(:disabled) .label,
+.service-btn:focus-visible .label {
+  color: var(--dorado-brillo);
+  text-shadow:
+    0 0 10px rgba(244, 217, 139, 0.6),
+    0 0 26px rgba(212, 175, 55, 0.3);
+}
+
+.tri {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 3px rgba(212, 175, 55, 0.35));
+  transition:
+    filter 0.35s ease,
+    transform 0.2s ease;
+}
+
+.service-btn.der .tri {
+  transform: scaleX(-1);
+}
+
+.service-btn:hover:not(:disabled) .tri {
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-btn,
+  .service-btn::after,
+  .label,
+  .tri {
+    transition: none;
+  }
+}

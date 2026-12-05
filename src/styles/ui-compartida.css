@@ -1,0 +1,206 @@
+/*
+ * Piezas de UI que usan varios componentes a la vez (botones píldora, etiquetas,
+ * barras de progreso...). Viven aquí para no duplicarlas en cada componente.
+ * Si un estilo solo lo usa un componente, va en el .css de ese componente.
+ */
+
+/* ---------- Etiqueta de sección ---------- */
+.section-label {
+  margin: 0 0 1rem;
+  color: var(--texto-secundario);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ---------- Botón píldora dorado ---------- */
+.pill-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  border-radius: 50px;
+  border: 1px solid rgba(244, 217, 139, 0.3);
+  background: rgba(244, 217, 139, 0.03);
+  color: var(--texto);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.pill-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pill-btn:hover {
+  border-color: var(--dorado-claro);
+  color: var(--dorado-brillo);
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.25);
+  transform: translateY(-1px);
+}
+
+.pill-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ---------- Botón punteado "agregar" ---------- */
+.amigo-add-btn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 1.1rem;
+  border-radius: 16px;
+  border: 1px dashed rgba(244, 217, 139, 0.4);
+  background: rgba(244, 217, 139, 0.03);
+  color: var(--dorado-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.amigo-add-btn:hover {
+  background: rgba(244, 217, 139, 0.08);
+  border-color: var(--dorado-claro);
+}
+
+.amigo-add-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.amigo-add-btn span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ---------- Logo pequeño de tarjeta ---------- */
+.tarjeta-logo {
+  height: 13px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.tarjeta-logo svg {
+  height: 100%;
+  width: auto;
+}
+
+/* ---------- Barra de progreso (ahorros y metas) ---------- */
+.ahorros-meta-barra {
+  width: 100%;
+  max-width: 220px;
+  height: 8px;
+  border-radius: 8px;
+  background: rgba(244, 217, 139, 0.1);
+  overflow: hidden;
+}
+
+.ahorros-meta-barra-fill {
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--dorado-oscuro), var(--dorado-claro));
+  transition: width 0.6s ease;
+}
+
+/* ---------- Título de las vistas expandibles ---------- */
+.expand-titulo {
+  /* alineado a la altura del botón de regresar y a su derecha */
+  margin: 3.7rem 0 1.4rem;
+  padding: 0 0 0 3rem;
+  color: var(--dorado-claro);
+  font-family: var(--fuente-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+/* ---------- Indicador "desliza para ver más" ---------- */
+.swipe-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-bottom: 2rem;
+  color: #555;
+}
+
+.swipe-indicator span {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.swipe-indicator svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- Filas tipo lista (perfil y ajustes) ---------- */
+.perfil-opcion,
+.ajuste-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0.15rem;
+  border: 0;
+  border-bottom: 1px solid rgba(244, 217, 139, 0.09);
+  background: transparent;
+  color: var(--texto);
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.perfil-opcion b,
+.ajuste-item b {
+  color: var(--dorado-claro);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.perfil-opcion:hover,
+.ajuste-item:hover {
+  color: var(--dorado-claro);
+}
+
+/* ---------- Input oculto pero accesible (PIN) ---------- */
+.pin-real-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Ocultar barras de scroll en contenedores deslizables ---------- */
+.sin-scrollbar {
+  scrollbar-width: none;
+}
+
+.sin-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill-btn {
+    transition: none;
+  }
+}

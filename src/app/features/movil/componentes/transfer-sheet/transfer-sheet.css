@@ -1,0 +1,261 @@
+:host {
+  display: contents;
+}
+
+.fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hoja {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  padding: 0.7rem 1.3rem 1.6rem;
+  border-radius: 30px 30px 42px 42px;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(244, 217, 139, 0.12), transparent 70%), #0d0a06;
+  box-shadow:
+    0 -1px 0 rgba(244, 217, 139, 0.18),
+    0 -16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.agarradera {
+  align-self: center;
+  width: 42px;
+  height: 5px;
+  margin-bottom: 1.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(244, 217, 139, 0.25);
+  cursor: pointer;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--dorado-claro);
+  font-family: var(--fuente-serif);
+  font-weight: 400;
+  font-size: 1.4rem;
+}
+
+.subtitulo {
+  margin: 0.25rem 0 1.1rem;
+  color: var(--texto-secundario);
+  font-size: 0.74rem;
+}
+
+/* ---------- cuentas ---------- */
+.cuentas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.cuenta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 16px;
+  background: rgba(244, 217, 139, 0.05);
+}
+
+.cuenta-nombre {
+  color: var(--texto-secundario);
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cuenta strong {
+  color: var(--texto);
+  font-family: var(--fuente-serif);
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.intercambio {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--dorado-claro), var(--dorado-oscuro));
+  color: #0a0602;
+  animation: gira 0.7s var(--ease-rebote) 0.25s backwards;
+}
+
+.intercambio svg {
+  width: 15px;
+  height: 15px;
+}
+
+@keyframes gira {
+  from {
+    transform: rotate(-180deg) scale(0.4);
+  }
+}
+
+/* ---------- opciones ---------- */
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(244, 217, 139, 0.08);
+  border-radius: 18px;
+  background: rgba(244, 217, 139, 0.035);
+  color: var(--texto);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+  animation: opcionEntra 0.45s var(--ease-premium) backwards;
+  animation-delay: calc(0.12s + var(--i) * 70ms);
+}
+
+.opcion:hover {
+  background: rgba(244, 217, 139, 0.08);
+  border-color: rgba(244, 217, 139, 0.25);
+}
+
+@keyframes opcionEntra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.opcion-icono {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(244, 217, 139, 0.12);
+  color: var(--dorado-claro);
+}
+
+.opcion-icono.amigo {
+  background: linear-gradient(135deg, var(--dorado-claro), var(--dorado-oscuro));
+  color: #0a0602;
+}
+
+.opcion-icono svg {
+  width: 20px;
+  height: 20px;
+}
+
+.opcion-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.opcion-texto b {
+  font-size: 0.84rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.opcion-texto small {
+  color: var(--texto-secundario);
+  font-size: 0.68rem;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--texto-secundario);
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.opcion:hover .chevron {
+  transform: translateX(3px);
+  color: var(--dorado-claro);
+}
+
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1.1rem 0 0;
+  color: rgba(242, 234, 216, 0.32);
+  font-size: 0.62rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.pie svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- entrada / salida ---------- */
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+.fade-out {
+  animation: fadeOut 0.25s ease forwards;
+}
+.sube {
+  animation: sube 0.5s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+.baja {
+  animation: baja 0.28s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sube {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes baja {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intercambio,
+  .opcion,
+  .sube,
+  .baja {
+    animation: none;
+  }
+}

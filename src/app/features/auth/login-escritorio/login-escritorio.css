@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 900px 700px at 50% 38%,
+      rgba(255, 236, 180, 0.1) 0%,
+      rgba(255, 236, 180, 0.035) 32%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 1400px 1000px at 50% 50%,
+      #14100a 0%,
+      var(--negro) 55%,
+      var(--negro-profundo) 100%
+    );
+}
+
+/* ===== botón de prueba (temporal): quítalo cuando ya no lo necesites ===== */
+.test-mobile-btn {
+  position: absolute;
+  z-index: 3;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px dashed rgba(244, 217, 139, 0.3);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--texto-secundario);
+  font-size: 0.68rem;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.test-mobile-btn:hover {
+  color: var(--dorado-claro);
+  border-color: rgba(244, 217, 139, 0.6);
+}

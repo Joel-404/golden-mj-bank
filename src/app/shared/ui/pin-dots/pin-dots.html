@@ -1,0 +1,40 @@
+<div
+  class="pin-stage"
+  [class.error]="estado() === 'error'"
+  [class.exito]="estado() === 'exito'"
+  (click)="enfocar()"
+>
+  @for (i of puntos; track i) {
+    <span class="pin-dot" [class]="'pin-dot-' + (i + 1)" [class.filled]="valor().length > i"></span>
+  }
+
+  @if (estado() === 'exito') {
+    <!-- chulito dorado, tipo desbloqueo con Face ID -->
+    <svg
+      class="pin-check"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  }
+</div>
+
+@if (!soloLectura()) {
+  <input
+    #pinInput
+    class="pin-real-input"
+    type="tel"
+    inputmode="numeric"
+    maxlength="4"
+    autocomplete="one-time-code"
+    [attr.aria-label]="etiqueta()"
+    [value]="valor()"
+    [disabled]="estado() === 'exito'"
+    (input)="alEscribir($event)"
+  />
+}
